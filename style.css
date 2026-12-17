@@ -1,0 +1,663 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f3f5ef;
+  color: #173c2d;
+  transition: 0.3s;
+}
+
+.header {
+  background: #103e2d;
+  color: #e8cd86;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #c8a75e;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.theme-btn {
+  background: #235840;
+  border: 1px solid #c8a75e;
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #103e2d, #236749);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  margin: 15px 0;
+  border-radius: 25px;
+  border: 1px solid #c8a75e;
+  line-height: 2.2;
+}
+
+.hero h1 {
+  color: #f1d48e;
+  font-size: 27px;
+}
+
+.decoration {
+  font-size: 35px;
+  color: #e9ce8b;
+  margin-top: 10px;
+}
+
+.prayer-box {
+  background: white;
+  padding: 20px 12px;
+  border-radius: 20px;
+  text-align: center;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px #0000000c;
+}
+
+.prayer-box h2 {
+  color: #145c3b;
+  margin-bottom: 10px;
+}
+
+.prayer-preview {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin: 20px 0;
+}
+
+.prayer-preview span {
+  background: #eaf2e9;
+  padding: 12px 2px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.soon {
+  color: #8b7650;
+  font-size: 12px;
+}
+
+.section-title {
+  margin: 25px 5px 15px;
+  color: #145c3b;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.menu-card {
+  background: white;
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 18px;
+  border-bottom: 3px solid #c8a75e;
+  box-shadow: 0 4px 12px #0000000c;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  background: #edf4ed;
+}
+
+.menu-card span {
+  font-size: 34px;
+}
+
+.menu-card h3 {
+  font-size: 15px;
+  margin: 12px 0 7px;
+}
+
+.menu-card p {
+  font-size: 12px;
+  color: #829184;
+}
+
+footer {
+  background: #103e2d;
+  color: #e8cd86;
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+  line-height: 2;
+}
+
+body.dark {
+  background: #101b16;
+  color: #f0e8d3;
+}
+
+body.dark .prayer-box,
+body.dark .menu-card {
+  background: #20362b;
+  color: #f0e8d3;
+}
+
+body.dark .section-title {
+  color: #e8cd86;
+}
+
+body.dark .prayer-preview span {
+  background: #30483a;
+}
+
+@media (max-width: 380px) {
+  .prayer-preview span {
+    font-size: 10px;
+  }
+}
+
+.tasbeeh-panel {
+  background: linear-gradient(145deg, #064e3b, #047857);
+  color: #fff;
+  padding: 25px;
+  margin: 20px auto;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.tasbeeh-panel h2 {
+  color: #facc15;
+  margin-bottom: 10px;
+}
+
+.tasbeeh-panel select {
+  width: 100%;
+  padding: 13px;
+  margin: 20px 0;
+  border-radius: 12px;
+  border: 2px solid #d4af37;
+  font-size: 17px;
+  background: #fff;
+  color: #064e3b;
+}
+
+.tasbeeh-count {
+  font-size: 65px;
+  font-weight: bold;
+  color: #facc15;
+  margin: 20px;
+}
+
+.tasbeeh-panel button {
+  background: #d4af37;
+  color: #064e3b;
+  border: none;
+  padding: 13px 20px;
+  margin: 7px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tasbeeh-panel button:hover {
+  transform: scale(1.05);
+}
+
+body.dark .tasbeeh-panel {
+  background: linear-gradient(145deg, #022c22, #064e3b);
+}
+
+.quran-panel {
+  background: #fffdf5;
+  color: #064e3b;
+  padding: 22px;
+  margin: 20px auto;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.quran-panel h2 {
+  color: #047857;
+  font-size: 26px;
+}
+
+.quran-panel select {
+  width: 100%;
+  padding: 13px;
+  margin: 20px 0;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.quran-content {
+  text-align: right;
+  direction: rtl;
+  line-height: 2.3;
+  font-size: 22px;
+  padding: 10px;
+}
+
+.quran-ayah {
+  display: inline;
+  margin: 4px;
+}
+
+.ayah-number {
+  color: #b8860b;
+  font-size: 16px;
+  margin: 5px;
+}
+
+.quran-panel button {
+  background: #047857;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  margin: 15px 5px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+body.dark .quran-panel {
+  background: #123c32;
+  color: #fff;
+}
+
+body.dark .quran-panel h2 {
+  color: #facc15;
+}
+
+.azkar-panel {
+  background: #fffdf5;
+  color: #064e3b;
+  padding: 22px;
+  margin: 20px auto;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.azkar-panel h2 {
+  color: #047857;
+  font-size: 26px;
+}
+
+.azkar-panel select {
+  width: 100%;
+  padding: 13px;
+  margin: 20px 0;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.zekr-card {
+  background: #f0fdf4;
+  border: 1px solid #d4af37;
+  padding: 18px;
+  margin: 14px 0;
+  border-radius: 16px;
+  line-height: 2;
+}
+
+.zekr-text {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.zekr-card button,
+.azkar-panel > button {
+  background: #047857;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  margin: 6px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.zekr-counter {
+  color: #b8860b;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+body.dark .azkar-panel {
+  background: #123c32;
+  color: white;
+}
+
+body.dark .zekr-card {
+  background: #064e3b;
+  color: white;
+}
+
+.prayer-panel {
+  background: #fffdf5;
+  color: #064e3b;
+  padding: 22px;
+  margin: 20px auto;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.prayer-panel h2 {
+  color: #047857;
+  font-size: 26px;
+}
+
+.prayer-panel select,
+.prayer-panel input {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.prayer-panel button {
+  background: #047857;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  margin: 10px 5px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.prayer-times-list {
+  margin-top: 20px;
+}
+
+.prayer-time-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0fdf4;
+  border: 1px solid #d4af37;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 13px;
+  font-size: 18px;
+}
+
+body.dark .prayer-panel {
+  background: #123c32;
+  color: white;
+}
+
+body.dark .prayer-time-item {
+  background: #064e3b;
+  color: white;
+}
+
+.adhan-player {
+  background: linear-gradient(145deg, #064e3b, #047857);
+  color: white;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid #d4af37;
+}
+
+.adhan-player h3 {
+  color: #facc15;
+  font-size: 23px;
+}
+
+.adhan-player audio {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.adhan-player p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+body.dark .adhan-player {
+  background: linear-gradient(145deg, #022c22, #064e3b);
+}
+
+.qibla-panel {
+  background: #fffdf5;
+  color: #064e3b;
+  padding: 25px;
+  margin: 20px auto;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.qibla-panel h2 {
+  color: #047857;
+  font-size: 26px;
+}
+
+.qibla-compass {
+  width: 220px;
+  height: 220px;
+  border: 8px solid #d4af37;
+  border-radius: 50%;
+  margin: 30px auto;
+  position: relative;
+  background: radial-gradient(circle, #ecfdf5, #a7f3d0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compass-north {
+  position: absolute;
+  top: 10px;
+  font-weight: bold;
+  color: #064e3b;
+  font-size: 20px;
+}
+
+.compass-arrow {
+  font-size: 55px;
+  transition: transform 0.5s ease;
+}
+
+.qibla-panel button {
+  background: #047857;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  margin: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+body.dark .qibla-panel {
+  background: #123c32;
+  color: white;
+}
+
+body.dark .qibla-compass {
+  background: radial-gradient(circle, #064e3b, #022c22);
+}
+
+body.dark .compass-north {
+  color: white;
+}
+
+.calendar-panel {
+  background: #fffdf5;
+  color: #064e3b;
+  padding: 25px;
+  margin: 20px auto;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.calendar-panel h2 {
+  color: #047857;
+  font-size: 26px;
+}
+
+.calendar-date {
+  background: linear-gradient(145deg, #064e3b, #047857);
+  color: white;
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 18px;
+  border: 1px solid #d4af37;
+}
+
+.calendar-date h3 {
+  color: #facc15;
+  font-size: 25px;
+}
+
+#gregorianDate {
+  font-size: 18px;
+}
+
+#hijriMonth {
+  font-size: 18px;
+}
+
+#islamicEvents {
+  background: #f0fdf4;
+  padding: 15px;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+
+.calendar-panel button {
+  background: #047857;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+body.dark .calendar-panel {
+  background: #123c32;
+  color: white;
+}
+
+body.dark #islamicEvents {
+  background: #064e3b;
+}
+
+.audio-panel {
+  background: var(--card-bg, #ffffff);
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.audio-panel h2 {
+  color: #087f5b;
+  margin-bottom: 10px;
+}
+
+.audio-panel label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+}
+
+.audio-panel select,
+.audio-panel button {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.audio-panel select {
+  background: #f0f4f2;
+}
+
+.audio-panel button {
+  background: #087f5b;
+  color: white;
+  cursor: pointer;
+}
+
+.audio-panel audio {
+  width: 100%;
+  margin: 15px 0;
+}
+
+body.dark .audio-panel {
+  background: #202c28;
+  color: white;
+}
+
+body.dark .audio-panel select {
+  background: #34443e;
+  color: white;
+}
+
+.next-prayer-card {
+  background: linear-gradient(135deg, #087f5b, #064e3b);
+  color: white;
+  padding: 25px 18px;
+  margin: 20px 0;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 80, 50, 0.2);
+}
+
+.next-prayer-card h2 {
+  color: #f5d77a;
+  margin-bottom: 15px;
+}
+
+.next-prayer-card h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+#nextPrayerCountdown {
+  font-size: 36px;
+  font-weight: bold;
+  color: #f5d77a;
+  direction: ltr;
+  margin: 15px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-prayer-card p {
+  margin: 0;
+  opacity: 0.9;
+}
