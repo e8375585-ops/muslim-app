@@ -1,6 +1,14 @@
-const CACHE_NAME = "muslim-app-v1";
+const CACHE_NAME = "muslim-app-v2";
 
-const FILES_TO_CACHE = ["./", "./index.html", "./style.css", "./script.js"];
+const FILES_TO_CACHE = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./script.js",
+  "./quran.js",
+  "./quran-data.js",
+  "./quran-page.js",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -25,9 +33,15 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request);
+      if (cached) return cached;
+
+      return fetch(event.request).then((response) => {
+        return response;
+      });
     }),
   );
 });
