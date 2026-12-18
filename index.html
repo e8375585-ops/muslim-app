@@ -47,16 +47,7 @@
 
         <h2>🕌 الصلاة القادمة</h2>
         <h3 id="nextPrayerName">في انتظار مواقيت الصلاة</h3>
-        <div id="nextPrayerCountdown">
-          <div class="next-prayer-alert">
-            <label>
-              <input type="checkbox" id="enableNextPrayerAlert" />
-              🔔 نبهني قبل الصلاة بـ10 دقائق
-            </label>
-            <p id="nextPrayerAlertStatus">التنبيه غير مفعل</p>
-          </div>
-          --:--:--
-        </div>
+        <div id="nextPrayerCountdown">--:--:--</div>
         <p>الوقت المتبقي للصلاة القادمة</p>
       </section>
       <section class="menu">
@@ -177,22 +168,6 @@
           <option value="Turkey">تركيا</option>
           <option value="United Kingdom">بريطانيا</option>
           <option value="United States">أمريكا</option>
-          <input
-            id="countrySelect"
-            type="text"
-            value="Egypt"
-            placeholder="اكتب اسم الدولة بالإنجليزية"
-          />
-          <option value="Egypt">مصر</option>
-          <option value="Saudi Arabia">السعودية</option>
-          <option value="United Arab Emirates">الإمارات</option>
-          <option value="Kuwait">الكويت</option>
-          <option value="Jordan">الأردن</option>
-          <option value="Morocco">المغرب</option>
-          <option value="Algeria">الجزائر</option>
-          <option value="Turkey">تركيا</option>
-          <option value="United Kingdom">بريطانيا</option>
-          <option value="United States">أمريكا</option>
         </select>
 
         <input id="cityInput" type="text" placeholder="اكتب اسم المدينة" />
@@ -290,12 +265,6 @@
           <h3 id="hijriDate">جاري تحميل التاريخ...</h3>
           <p id="hijriMonth"></p>
         </div>
-        <div class="menu-card" onclick="openAudio()">
-          <span>🎧</span>
-          <h3>المكتبة الصوتية</h3>
-          <p>استمع إلى القرآن الكريم بأصوات القراء</p>
-        </div>
-
         <div id="islamicEvents"></div>
 
         <button onclick="closeCalendar()">رجوع للرئيسية</button>

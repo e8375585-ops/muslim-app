@@ -1,5 +1,6 @@
 function openSection(name) {
-  alert("قريباً سيتم إضافة قسم " + name);
+  // توجيه بطاقة الأذكار القديمة إلى قسم الأذكار الفعلي.
+  openAzkar();
 }
 
 const themeBtn = document.getElementById("themeBtn");
@@ -207,7 +208,6 @@ function saveAzkarProgress(progress) {
 }
 
 function renderAzkar() {
-  function renderAzkar() {
     const category = document.getElementById("azkarCategory").value;
     const list = document.getElementById("azkarList");
     const progress = getAzkarProgress();
@@ -265,7 +265,6 @@ function renderAzkar() {
       card.append(text, counter, favorite, button, reset);
       list.appendChild(card);
     });
-  }
 }
 
 function openAzkar() {
