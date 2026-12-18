@@ -208,63 +208,63 @@ function saveAzkarProgress(progress) {
 }
 
 function renderAzkar() {
-    const category = document.getElementById("azkarCategory").value;
-    const list = document.getElementById("azkarList");
-    const progress = getAzkarProgress();
+  const category = document.getElementById("azkarCategory").value;
+  const list = document.getElementById("azkarList");
+  const progress = getAzkarProgress();
 
-    list.textContent = "";
+  list.textContent = "";
 
-    azkarData[category].forEach((zekr, index) => {
-      const key = category + "_" + index;
-      const current = progress[key] || 0;
+  azkarData[category].forEach((zekr, index) => {
+    const key = category + "_" + index;
+    const current = progress[key] || 0;
 
-      const card = document.createElement("div");
-      card.className = "zekr-card";
+    const card = document.createElement("div");
+    card.className = "zekr-card";
 
-      const text = document.createElement("div");
-      text.className = "zekr-text";
-      text.textContent = zekr.text;
+    const text = document.createElement("div");
+    text.className = "zekr-text";
+    text.textContent = zekr.text;
 
-      const counter = document.createElement("div");
-      counter.className = "zekr-counter";
-      counter.textContent = `${current} / ${zekr.count}`;
+    const counter = document.createElement("div");
+    counter.className = "zekr-counter";
+    counter.textContent = `${current} / ${zekr.count}`;
 
-      const favorite = document.createElement("button");
-      favorite.textContent = "⭐ إضافة للمفضلة";
+    const favorite = document.createElement("button");
+    favorite.textContent = "⭐ إضافة للمفضلة";
 
-      favorite.addEventListener("click", () => {
-        saveFavorite("ذكر", zekr.text, "ذكر");
-      });
+    favorite.addEventListener("click", () => {
+      saveFavorite("ذكر", zekr.text, "ذكر");
+    });
 
-      const button = document.createElement("button");
-      button.textContent = "تسبيح";
+    const button = document.createElement("button");
+    button.textContent = "تسبيح";
 
-      button.addEventListener("click", () => {
-        const updated = getAzkarProgress();
-        const value = updated[key] || 0;
+    button.addEventListener("click", () => {
+      const updated = getAzkarProgress();
+      const value = updated[key] || 0;
 
-        if (value < zekr.count) {
-          updated[key] = value + 1;
-          saveAzkarProgress(updated);
-          renderAzkar();
-
-          if (navigator.vibrate) navigator.vibrate(30);
-        }
-      });
-
-      const reset = document.createElement("button");
-      reset.textContent = "إعادة";
-
-      reset.addEventListener("click", () => {
-        const updated = getAzkarProgress();
-        updated[key] = 0;
+      if (value < zekr.count) {
+        updated[key] = value + 1;
         saveAzkarProgress(updated);
         renderAzkar();
-      });
 
-      card.append(text, counter, favorite, button, reset);
-      list.appendChild(card);
+        if (navigator.vibrate) navigator.vibrate(30);
+      }
     });
+
+    const reset = document.createElement("button");
+    reset.textContent = "إعادة";
+
+    reset.addEventListener("click", () => {
+      const updated = getAzkarProgress();
+      updated[key] = 0;
+      saveAzkarProgress(updated);
+      renderAzkar();
+    });
+
+    card.append(text, counter, favorite, button, reset);
+    list.appendChild(card);
+  });
 }
 
 function openAzkar() {
@@ -789,4 +789,13 @@ function checkNextPrayerAlert() {
       break;
     }
   }
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .then(() => console.log("Muslim App Offline Ready"))
+      .catch((error) => console.log("Offline Error:", error));
+  });
 }
