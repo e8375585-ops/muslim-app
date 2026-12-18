@@ -661,3 +661,64 @@ body.dark .audio-panel select {
   margin: 0;
   opacity: 0.9;
 }
+
+#quran-page {
+  padding: 20px;
+  background: #f5f8f3;
+  color: #183d32;
+  min-height: 100vh;
+  font-family: sans-serif;
+}
+
+.quran-header {
+  text-align: center;
+  padding: 25px 15px;
+  background: #174b3c;
+  color: white;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.quran-header h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.quran-header p {
+  color: #d8e9df;
+}
+
+#quran-search {
+  width: 90%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 15px;
+  outline: none;
+  font-size: 16px;
+}
+
+.surah-item {
+  background: white;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid #dce8df;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.surah-item:active {
+  background: #e2eee5;
+}
+
+.surah-item h3 {
+  margin: 0 0 7px;
+  font-size: 19px;
+}
+
+.surah-item p {
+  margin: 0;
+  color: #718078;
+  font-size: 14px;
+}
