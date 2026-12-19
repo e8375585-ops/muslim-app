@@ -21,7 +21,9 @@
         cursor: pointer;
       }
       @media (max-width: 360px) {
-        .home-menu { grid-template-columns: 1fr; }
+        .home-menu {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
@@ -54,13 +56,21 @@
 
       <!-- Main navigation: restored so every existing section can be opened. -->
       <nav class="home-menu" aria-label="الأقسام الرئيسية">
-        <button type="button" onclick="openQuranReader()">📖 القرآن الكريم</button>
+        <button type="button" onclick="openQuranReader()">
+          📖 القرآن الكريم
+        </button>
         <button type="button" onclick="openAzkar()">🤲 الأذكار اليومية</button>
-        <button type="button" onclick="openSabha()">☪ السبحة الإلكترونية</button>
+        <button type="button" onclick="openSabha()">
+          ☪ السبحة الإلكترونية
+        </button>
         <button type="button" onclick="openPrayer()">🕌 مواقيت الصلاة</button>
         <button type="button" onclick="openQibla()">🕋 اتجاه القبلة</button>
-        <button type="button" onclick="openCalendar()">🌙 التقويم الهجري</button>
-        <button type="button" onclick="openAudio()">🎧 مكتبة القرآن الصوتية</button>
+        <button type="button" onclick="openCalendar()">
+          🌙 التقويم الهجري
+        </button>
+        <button type="button" onclick="openAudio()">
+          🎧 مكتبة القرآن الصوتية
+        </button>
         <button type="button" onclick="openFavorites()">⭐ المفضلة</button>
       </nav>
 
@@ -127,11 +137,51 @@
           <h3>🔊 مشغل الأذان</h3>
           <div class="prayer-alerts">
             <h3>🔔 تنبيهات الصلاة</h3>
-            <label><input type="checkbox" class="prayer-alert" value="Fajr" checked /> الفجر</label>
-            <label><input type="checkbox" class="prayer-alert" value="Dhuhr" checked /> الظهر</label>
-            <label><input type="checkbox" class="prayer-alert" value="Asr" checked /> العصر</label>
-            <label><input type="checkbox" class="prayer-alert" value="Maghrib" checked /> المغرب</label>
-            <label><input type="checkbox" class="prayer-alert" value="Isha" checked /> العشاء</label>
+            <label
+              ><input
+                type="checkbox"
+                class="prayer-alert"
+                value="Fajr"
+                checked
+              />
+              الفجر</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                class="prayer-alert"
+                value="Dhuhr"
+                checked
+              />
+              الظهر</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                class="prayer-alert"
+                value="Asr"
+                checked
+              />
+              العصر</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                class="prayer-alert"
+                value="Maghrib"
+                checked
+              />
+              المغرب</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                class="prayer-alert"
+                value="Isha"
+                checked
+              />
+              العشاء</label
+            >
           </div>
           <audio id="adhanAudio" controls preload="none">
             <source src="adhan.mp3" type="audio/mpeg" />
