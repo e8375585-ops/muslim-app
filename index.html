@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#103e2d" />
     <title>المسلم | رفيقك إلى الطمأنينة</title>
     <link rel="stylesheet" href="style.css" />
+
     <style>
       .home-menu {
         display: grid;
@@ -13,6 +14,7 @@
         gap: 12px;
         margin: 20px 12px;
       }
+
       .home-menu button {
         min-height: 62px;
         padding: 12px 8px;
@@ -20,13 +22,33 @@
         font-weight: bold;
         cursor: pointer;
       }
+
       @media (max-width: 360px) {
         .home-menu {
           grid-template-columns: 1fr;
         }
       }
+
+      .audio-download-status {
+        margin: 12px 0;
+        padding: 10px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .audio-actions {
+        display: grid;
+        gap: 10px;
+        margin: 12px 0;
+      }
+
+      .audio-panel audio {
+        width: 100%;
+        margin: 12px 0;
+      }
     </style>
   </head>
+
   <body>
     <header class="header">
       <div class="logo">☪ المسلم</div>
@@ -54,7 +76,6 @@
         <p class="soon">سيتم إضافة المواقيت الفعلية قريباً</p>
       </section>
 
-      <!-- Main navigation: restored so every existing section can be opened. -->
       <nav class="home-menu" aria-label="الأقسام الرئيسية">
         <button type="button" onclick="openQuranReader()">
           📖 القرآن الكريم
@@ -77,6 +98,7 @@
       <section class="tasbeeh-panel" id="tasbeehSection" hidden>
         <h2>☪ السبحة الإلكترونية</h2>
         <p>اذكر الله واطمئن قلبك</p>
+
         <select id="zekrSelect">
           <option value="سبحان الله">سبحان الله</option>
           <option value="الحمد لله">الحمد لله</option>
@@ -84,6 +106,7 @@
           <option value="أستغفر الله">أستغفر الله</option>
           <option value="لا إله إلا الله">لا إله إلا الله</option>
         </select>
+
         <div class="tasbeeh-count" id="tasbeehCount">0</div>
         <button onclick="increaseTasbeeh()">تسبيح</button>
         <button onclick="resetTasbeeh()">تصفير العداد</button>
@@ -104,12 +127,14 @@
       <section class="azkar-panel" id="azkarSection" hidden>
         <h2>🤲 الأذكار اليومية</h2>
         <p>اذكر الله في كل وقت</p>
+
         <select id="azkarCategory">
           <option value="morning">أذكار الصباح</option>
           <option value="evening">أذكار المساء</option>
           <option value="prayer">أذكار بعد الصلاة</option>
           <option value="sleep">أذكار النوم</option>
         </select>
+
         <div id="azkarList"></div>
         <button onclick="closeAzkar()">رجوع للرئيسية</button>
       </section>
@@ -117,6 +142,7 @@
       <section class="prayer-panel" id="prayerSection" hidden>
         <h2>🕌 مواقيت الصلاة</h2>
         <p id="prayerLocation">اختر مدينتك</p>
+
         <select id="countrySelect">
           <option value="Egypt" selected>مصر</option>
           <option value="Saudi Arabia">السعودية</option>
@@ -129,14 +155,19 @@
           <option value="United Kingdom">بريطانيا</option>
           <option value="United States">أمريكا</option>
         </select>
+
         <input id="cityInput" type="text" placeholder="اكتب اسم المدينة" />
         <button onclick="loadPrayerTimes()">عرض المواقيت</button>
+
         <div id="prayerLoading"></div>
         <div id="prayerTimes"></div>
+
         <div class="adhan-player">
           <h3>🔊 مشغل الأذان</h3>
+
           <div class="prayer-alerts">
             <h3>🔔 تنبيهات الصلاة</h3>
+
             <label
               ><input
                 type="checkbox"
@@ -183,11 +214,14 @@
               العشاء</label
             >
           </div>
+
           <audio id="adhanAudio" controls preload="none">
             <source src="adhan.mp3" type="audio/mpeg" />
           </audio>
+
           <p>يمكنك تشغيل الأذان أو إيقافه من مشغل الصوت.</p>
         </div>
+
         <button onclick="closePrayer()">رجوع للرئيسية</button>
       </section>
 
@@ -196,29 +230,36 @@
         <p>اعرف اتجاه الكعبة المشرفة من موقعك</p>
         <button onclick="getQiblaDirection()">تحديد اتجاه القبلة</button>
         <div id="qiblaLoading"></div>
+
         <div class="qibla-compass">
           <div class="compass-north">N</div>
           <div class="compass-arrow" id="qiblaArrow">🕋</div>
         </div>
+
         <h3 id="qiblaResult">اضغط لتحديد الاتجاه</h3>
         <button onclick="closeQibla()">رجوع للرئيسية</button>
       </section>
 
       <section class="calendar-panel" id="calendarSection" hidden>
         <h2>🌙 التقويم الهجري</h2>
+
         <div class="calendar-date">
           <div id="gregorianDate"></div>
           <h3 id="hijriDate">جاري تحميل التاريخ...</h3>
           <p id="hijriMonth"></p>
         </div>
+
         <div id="islamicEvents"></div>
         <button onclick="closeCalendar()">رجوع للرئيسية</button>
       </section>
 
+      <!-- مكتبة القرآن الصوتية -->
       <section class="audio-panel" id="audioSection" hidden>
         <h2>🎧 مكتبة القرآن الصوتية</h2>
-        <p>استمع إلى تلاوات القرآن الكريم</p>
-        <label>اختر السورة:</label>
+        <p>استمع إلى القرآن الكريم وحمّل السور للاستماع بدون إنترنت</p>
+
+        <label for="audioSurah">اختر السورة:</label>
+
         <select id="audioSurah">
           <option value="1">الفاتحة</option>
           <option value="2">البقرة</option>
@@ -231,14 +272,27 @@
           <option value="9">التوبة</option>
           <option value="10">يونس</option>
         </select>
-        <label>اختر القارئ:</label>
-        <select id="audioReader">
-          <option value="ar.alafasy">مشاري العفاسي</option>
-          <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
-          <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
-        </select>
-        <button onclick="playQuranAudio()">▶ تشغيل التلاوة</button>
-        <audio id="quranAudio" controls></audio>
+
+        <div class="audio-actions">
+          <button type="button" onclick="playQuranAudio()">
+            ▶ تشغيل التلاوة
+          </button>
+
+          <button type="button" onclick="downloadQuranAudio()">
+            ⬇️ تنزيل السورة
+          </button>
+
+          <button type="button" onclick="deleteQuranAudio()">
+            🗑️ حذف التنزيل
+          </button>
+        </div>
+
+        <p id="audioDownloadStatus" class="audio-download-status">
+          اختر سورة ثم اضغط تنزيل لحفظها على جهازك.
+        </p>
+
+        <audio id="quranAudio" controls preload="none"></audio>
+
         <button onclick="closeAudio()">رجوع للرئيسية</button>
       </section>
 
@@ -267,5 +321,6 @@
     <script src="quran-data.js"></script>
     <script src="quran-page.js"></script>
     <script src="mutashabihat.js"></script>
+    <script src="audio-offline.js"></script>
   </body>
 </html>
