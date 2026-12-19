@@ -24,9 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="quran-player">
         <h3>🎧 تلاوة محمود خليل الحصري</h3>
-
         <audio id="quran-audio" controls preload="none"></audio>
-
         <button id="play-quran">▶ تشغيل الآيات</button>
         <button id="stop-quran">⏹ إيقاف</button>
       </div>
@@ -60,7 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const audio = page.querySelector("#quran-audio");
   const fullAudio = page.querySelector("#full-surah-audio");
-
   const ayahList = page.querySelector("#ayah-list");
 
   const status = page.querySelector("#surah-download-status");
@@ -80,151 +77,213 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentSurah = 1;
   let currentAyah = 0;
   let verses = [];
-  let fullAudioUrl = null;
 
-  function getFullSurahUrl(number) {
-    const surahNumber = String(number).padStart(3, "0");
-    return new URL(`./audio/${surahNumber}000.opus`, document.baseURI);
+  let fullAudioUrl = null;
+  let fullAyahIndex = 0;
+  let playbackToken = 0;
+
+  // عنوان ملف الآية
+  function getAyahUrl(surahNumber, ayahIndex) {
+    const surah = String(surahNumber).padStart(3, "0");
+    const ayah = String(ayahIndex + 1).padStart(3, "0");
+
+    return new URL(`./audio/${surah}${ayah}.opus`, document.baseURI);
   }
 
   async function getAudioCache() {
     return caches.open(AUDIO_CACHE);
   }
 
-  async function updateDownloadStatus() {
-    try {
-      const cache = await getAudioCache();
-      const url = getFullSurahUrl(currentSurah);
+  function releaseFullAudioUrl() {
+    if (fullAudioUrl) {
+      URL.revokeObjectURL(fullAudioUrl);
+      fullAudioUrl = null;
+    }
+  }
+
+  // عدد الآيات المحفوظة
+  async function getSavedCount() {
+    const cache = await getAudioCache();
+    let count = 0;
+
+    for (let i = 0; i < verses.length; i++) {
+      const url = getAyahUrl(currentSurah, i);
       const saved = await cache.match(url.href);
 
-      if (saved) {
-        status.textContent = "✅ السورة محفوظة على جهازك";
-        playFullButton.disabled = false;
+      if (saved) count++;
+    }
+
+    return count;
+  }
+
+  async function updateDownloadStatus() {
+    try {
+      const count = await getSavedCount();
+
+      if (count === verses.length && verses.length > 0) {
+        status.textContent = "✅ السورة محفوظة بالكامل بدون إنترنت";
+        deleteButton.disabled = false;
+      } else if (count > 0) {
+        status.textContent = `تم حفظ ${count} من ${verses.length} آية`;
         deleteButton.disabled = false;
       } else {
         status.textContent = "السورة غير منزلة بعد";
-        playFullButton.disabled = false;
         deleteButton.disabled = true;
       }
+
+      playFullButton.disabled = verses.length === 0;
     } catch (error) {
-      status.textContent = "تعذر التحقق من حالة التنزيل";
+      status.textContent = "تعذر التحقق من التنزيل";
       console.error(error);
     }
   }
 
+  // تنزيل جميع آيات السورة
   async function downloadCurrentSurah() {
-    const url = getFullSurahUrl(currentSurah);
+    if (!verses.length) return;
 
     downloadButton.disabled = true;
     progress.hidden = false;
     progress.value = 0;
 
-    status.textContent = "جاري الاتصال بالخادم...";
+    const cache = await getAudioCache();
+    let downloaded = 0;
 
     try {
-      const response = await fetch(url.href);
+      status.textContent = "جاري تجهيز التنزيل...";
 
-      if (!response.ok) {
-        throw new Error("ملف السورة غير موجود");
-      }
+      for (let i = 0; i < verses.length; i++) {
+        const url = getAyahUrl(currentSurah, i);
 
-      const contentLength = Number(response.headers.get("content-length"));
+        // تخطي الآيات المحفوظة بالفعل
+        const existing = await cache.match(url.href);
 
-      let blob;
+        if (!existing) {
+          status.textContent = `جاري تنزيل الآية ${i + 1} من ${verses.length}`;
 
-      if (response.body && contentLength) {
-        const reader = response.body.getReader();
-        const chunks = [];
-        let received = 0;
+          const response = await fetch(url.href);
 
-        while (true) {
-          const result = await reader.read();
+          if (!response.ok) {
+            throw new Error(`تعذر تنزيل الآية رقم ${i + 1}`);
+          }
 
-          if (result.done) break;
-
-          chunks.push(result.value);
-          received += result.value.length;
-
-          progress.value = Math.round((received / contentLength) * 100);
-
-          status.textContent = `جاري تنزيل السورة... ${progress.value}%`;
+          await cache.put(url.href, response.clone());
         }
 
-        blob = new Blob(chunks, {
-          type: "audio/ogg",
-        });
-      } else {
-        blob = await response.blob();
-        progress.value = 100;
+        downloaded++;
+
+        progress.value = Math.round((downloaded / verses.length) * 100);
+
+        status.textContent = `جاري تنزيل السورة... ${progress.value}%`;
       }
 
-      const savedResponse = new Response(blob, {
-        headers: {
-          "Content-Type": "audio/ogg",
-        },
-      });
-
-      const cache = await getAudioCache();
-      await cache.put(url.href, savedResponse);
-
-      status.textContent = "✅ تم تنزيل السورة بنجاح";
+      status.textContent = "✅ تم تنزيل السورة بالكامل";
       progress.value = 100;
 
       await updateDownloadStatus();
     } catch (error) {
-      status.textContent = "فشل التنزيل. تأكد من الإنترنت ووجود ملف السورة.";
+      status.textContent = `فشل التنزيل عند الآية ${downloaded + 1}. يمكنك المحاولة مرة أخرى.`;
 
       console.error(error);
+
+      await updateDownloadStatus();
     } finally {
       downloadButton.disabled = false;
     }
   }
 
-  async function playFullSurah() {
+  // تشغيل آيات السورة بالترتيب
+  async function playFullAyah(token) {
+    if (token !== playbackToken) return;
+
+    if (fullAyahIndex >= verses.length) {
+      fullAudio.pause();
+      releaseFullAudioUrl();
+
+      status.textContent = "✅ انتهت السورة";
+      return;
+    }
+
     try {
-      const url = getFullSurahUrl(currentSurah);
+      const url = getAyahUrl(currentSurah, fullAyahIndex);
       const cache = await getAudioCache();
 
       const saved = await cache.match(url.href);
 
-      fullAudio.pause();
+      if (token !== playbackToken) return;
 
-      if (fullAudioUrl) {
-        URL.revokeObjectURL(fullAudioUrl);
-        fullAudioUrl = null;
-      }
+      fullAudio.pause();
+      releaseFullAudioUrl();
 
       if (saved) {
         const blob = await saved.blob();
 
+        if (token !== playbackToken) return;
+
         fullAudioUrl = URL.createObjectURL(blob);
         fullAudio.src = fullAudioUrl;
 
-        status.textContent = "🎧 تشغيل السورة المحفوظة بدون إنترنت";
+        status.textContent = `🎧 تشغيل بدون إنترنت - الآية ${fullAyahIndex + 1}`;
       } else {
         fullAudio.src = url.href;
-        status.textContent = "🎧 تشغيل السورة عبر الإنترنت";
+
+        status.textContent = `🎧 تشغيل عبر الإنترنت - الآية ${fullAyahIndex + 1}`;
       }
 
+      fullAudio.load();
       await fullAudio.play();
     } catch (error) {
-      status.textContent = "تعذر تشغيل السورة";
+      if (token !== playbackToken) return;
+
+      status.textContent = `تعذر تشغيل الآية ${fullAyahIndex + 1}`;
+
       console.error(error);
     }
   }
 
+  function playFullSurah() {
+    if (!verses.length) return;
+
+    audio.pause();
+
+    playbackToken++;
+    fullAyahIndex = 0;
+
+    playFullAyah(playbackToken);
+  }
+
+  function stopFullPlayback() {
+    playbackToken++;
+
+    fullAudio.pause();
+    fullAudio.removeAttribute("src");
+    fullAudio.load();
+
+    releaseFullAudioUrl();
+  }
+
+  // الانتقال للآية التالية
+  fullAudio.addEventListener("ended", () => {
+    fullAyahIndex++;
+    playFullAyah(playbackToken);
+  });
+
+  // حذف جميع ملفات آيات السورة
   async function deleteCurrentSurah() {
     try {
+      stopFullPlayback();
+
       const cache = await getAudioCache();
-      const url = getFullSurahUrl(currentSurah);
 
-      const deleted = await cache.delete(url.href);
-
-      if (deleted) {
-        status.textContent = "تم حذف تنزيل السورة";
-      } else {
-        status.textContent = "السورة غير محفوظة";
+      for (let i = 0; i < verses.length; i++) {
+        const url = getAyahUrl(currentSurah, i);
+        await cache.delete(url.href);
       }
+
+      status.textContent = "🗑️ تم حذف تنزيل السورة";
+
+      progress.hidden = true;
+      progress.value = 0;
 
       await updateDownloadStatus();
     } catch (error) {
@@ -238,16 +297,11 @@ document.addEventListener("DOMContentLoaded", () => {
     audio.removeAttribute("src");
     audio.load();
 
-    fullAudio.pause();
+    stopFullPlayback();
   }
 
   function openHome() {
     stopAudio();
-
-    if (fullAudioUrl) {
-      URL.revokeObjectURL(fullAudioUrl);
-      fullAudioUrl = null;
-    }
 
     page.hidden = true;
 
@@ -316,11 +370,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     stopAudio();
 
-    if (fullAudioUrl) {
-      URL.revokeObjectURL(fullAudioUrl);
-      fullAudioUrl = null;
-    }
-
     currentSurah = number;
     currentAyah = 0;
 
@@ -352,17 +401,18 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDownloadStatus();
   }
 
+  // تشغيل الآيات الفردية بالطريقة القديمة
   function playCurrentAyah() {
     if (currentAyah >= verses.length) {
       audio.pause();
       return;
     }
 
-    const surahNumber = String(currentSurah).padStart(3, "0");
-    const ayahNumber = String(currentAyah + 1).padStart(3, "0");
+    stopFullPlayback();
 
-    audio.src = `./audio/${surahNumber}${ayahNumber}.opus`;
+    const url = getAyahUrl(currentSurah, currentAyah);
 
+    audio.src = url.href;
     audio.load();
 
     document.querySelectorAll(".quran-ayah").forEach((item) => {
@@ -404,11 +454,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   page.querySelector("#back-surahs").onclick = () => {
     stopAudio();
-
-    if (fullAudioUrl) {
-      URL.revokeObjectURL(fullAudioUrl);
-      fullAudioUrl = null;
-    }
 
     reading.style.display = "none";
     list.style.display = "block";
