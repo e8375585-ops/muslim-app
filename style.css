@@ -756,7 +756,42 @@ body.dark .audio-panel select {
   margin: 30px 12px 15px;
   padding: 3px;
   border-radius: 14px;
-  background: #c8a75e;
+  background: linear-gradient(
+    90deg,
+    red,
+    orange,
+    yellow,
+    lime,
+    cyan,
+    blue,
+    violet,
+    red
+  );
+}
+
+.developer-frame div {
+  background: #101820;
+  color: white;
+  text-align: center;
+  padding: 15px 8px;
+  border-radius: 11px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.developer-frame span {
+  background: linear-gradient(
+    90deg,
+    #ff4444,
+    #ffcc33,
+    #33dd77,
+    #33bbff,
+    #bb66ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
 }
 
 .developer-frame div {
