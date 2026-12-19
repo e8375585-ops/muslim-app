@@ -18,25 +18,16 @@ function openSection(name) {
   }
 }
 
+// ===== Dark Mode Only =====
+
+document.body.classList.add("dark");
+localStorage.setItem("theme", "dark");
+
 const themeBtn = document.getElementById("themeBtn");
 
 if (themeBtn) {
-  themeBtn.addEventListener("click", function () {
-    document.body.classList.toggle("dark");
-
-    if (document.body.classList.contains("dark")) {
-      themeBtn.textContent = "☀️";
-      localStorage.setItem("theme", "dark");
-    } else {
-      themeBtn.textContent = "🌙";
-      localStorage.setItem("theme", "light");
-    }
-  });
-
-  if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
-    themeBtn.textContent = "☀️";
-  }
+  themeBtn.hidden = true;
+  themeBtn.style.display = "none";
 }
 
 let tasbeehCount = Number(localStorage.getItem("tasbeehCount")) || 0;
@@ -105,7 +96,9 @@ async function loadSurah(number) {
   try {
     quranLoading.textContent = "جاري تحميل الآيات...";
     quranContent.textContent = "";
-    const response = await fetch(`https://api.alquran.cloud/v1/surah/${number}`);
+    const response = await fetch(
+      `https://api.alquran.cloud/v1/surah/${number}`,
+    );
     if (!response.ok) throw new Error("فشل تحميل السورة");
     const result = await response.json();
 
@@ -120,7 +113,8 @@ async function loadSurah(number) {
     });
     quranLoading.textContent = result.data.name;
   } catch (error) {
-    quranLoading.textContent = "تعذر تحميل السورة. تحقق من الإنترنت وحاول مجددًا.";
+    quranLoading.textContent =
+      "تعذر تحميل السورة. تحقق من الإنترنت وحاول مجددًا.";
   }
 }
 
@@ -156,19 +150,28 @@ function closeQuran() {
 
 const azkarData = {
   morning: [
-    { text: "أصبحنا وأصبح الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+    {
+      text: "أصبحنا وأصبح الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+      count: 1,
+    },
     { text: "سبحان الله وبحمده", count: 100 },
     { text: "أستغفر الله وأتوب إليه", count: 100 },
     { text: "رضيت بالله ربًا وبالإسلام دينًا وبمحمد ﷺ نبيًا", count: 3 },
   ],
   evening: [
-    { text: "أمسينا وأمسى الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+    {
+      text: "أمسينا وأمسى الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+      count: 1,
+    },
     { text: "سبحان الله وبحمده", count: 100 },
     { text: "أستغفر الله وأتوب إليه", count: 100 },
   ],
   prayer: [
     { text: "أستغفر الله", count: 3 },
-    { text: "اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام", count: 1 },
+    {
+      text: "اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام",
+      count: 1,
+    },
     { text: "سبحان الله", count: 33 },
     { text: "الحمد لله", count: 33 },
     { text: "الله أكبر", count: 33 },
@@ -215,7 +218,9 @@ function renderAzkar() {
 
     const favorite = document.createElement("button");
     favorite.textContent = "⭐ إضافة للمفضلة";
-    favorite.addEventListener("click", () => saveFavorite("ذكر", zekr.text, "ذكر"));
+    favorite.addEventListener("click", () =>
+      saveFavorite("ذكر", zekr.text, "ذكر"),
+    );
 
     const button = document.createElement("button");
     button.textContent = "تسبيح";
@@ -278,7 +283,8 @@ async function loadPrayerTimes() {
   const loading = document.getElementById("prayerLoading");
   const container = document.getElementById("prayerTimes");
   const location = document.getElementById("prayerLocation");
-  if (!cityInput || !countrySelect || !loading || !container || !location) return;
+  if (!cityInput || !countrySelect || !loading || !container || !location)
+    return;
 
   const city = cityInput.value.trim();
   const country = countrySelect.value.trim();
@@ -319,7 +325,8 @@ async function loadPrayerTimes() {
     localStorage.setItem("prayerCity", city);
     localStorage.setItem("prayerCountry", country);
   } catch (error) {
-    loading.textContent = "لم نتمكن من تحميل المواقيت. راجع اسم المدينة والدولة والإنترنت.";
+    loading.textContent =
+      "لم نتمكن من تحميل المواقيت. راجع اسم المدينة والدولة والإنترنت.";
   }
 }
 
@@ -349,7 +356,11 @@ async function enablePrayerNotifications() {
     return;
   }
   const permission = await Notification.requestPermission();
-  alert(permission === "granted" ? "تم السماح بإشعارات الصلاة بنجاح 🕌" : "لم تسمح بالإشعارات");
+  alert(
+    permission === "granted"
+      ? "تم السماح بإشعارات الصلاة بنجاح 🕌"
+      : "لم تسمح بالإشعارات",
+  );
 }
 
 function openQibla() {
@@ -387,7 +398,8 @@ function getQiblaDirection() {
       const lat2 = toRad(kaabaLat);
       const deltaLon = toRad(kaabaLon - longitude);
       const y = Math.sin(deltaLon);
-      const x = Math.cos(lat1) * Math.tan(lat2) - Math.sin(lat1) * Math.cos(deltaLon);
+      const x =
+        Math.cos(lat1) * Math.tan(lat2) - Math.sin(lat1) * Math.cos(deltaLon);
       const direction = (toDeg(Math.atan2(y, x)) + 360) % 360;
       const arrow = document.getElementById("qiblaArrow");
       if (arrow) arrow.style.transform = `rotate(${direction}deg)`;
@@ -395,9 +407,10 @@ function getQiblaDirection() {
       loading.textContent = "تم تحديد اتجاه القبلة بنجاح 🕋";
     },
     function () {
-      loading.textContent = "تعذر تحديد موقعك. اسمح للمتصفح بالوصول للموقع وحاول مجددًا.";
+      loading.textContent =
+        "تعذر تحديد موقعك. اسمح للمتصفح بالوصول للموقع وحاول مجددًا.";
     },
-    { enableHighAccuracy: true, timeout: 15000 }
+    { enableHighAccuracy: true, timeout: 15000 },
   );
 }
 
@@ -429,17 +442,24 @@ async function loadCalendar() {
     const day = today.getDate();
     const monthNumber = today.getMonth() + 1;
     const year = today.getFullYear();
-    const response = await fetch(`https://api.aladhan.com/v1/gToH/${day}-${monthNumber}-${year}`);
+    const response = await fetch(
+      `https://api.aladhan.com/v1/gToH/${day}-${monthNumber}-${year}`,
+    );
     if (!response.ok) throw new Error("فشل تحميل التاريخ");
     const result = await response.json();
     const data = result.data;
     gregorian.textContent = today.toLocaleDateString("ar-EG", {
-      weekday: "long", year: "numeric", month: "long", day: "numeric",
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
     });
     hijri.textContent = `${data.hijri.day} ${data.hijri.month.ar} ${data.hijri.year} هـ`;
     month.textContent = `الشهر الهجري: ${data.hijri.month.ar}`;
     const eventNames = data.hijri.holidays || [];
-    events.textContent = eventNames.length ? "المناسبة: " + eventNames.join(" - ") : "لا توجد مناسبة مسجلة اليوم.";
+    events.textContent = eventNames.length
+      ? "المناسبة: " + eventNames.join(" - ")
+      : "لا توجد مناسبة مسجلة اليوم.";
   } catch (error) {
     hijri.textContent = "تعذر تحميل التاريخ الهجري";
     month.textContent = "تحقق من اتصال الإنترنت.";
@@ -470,7 +490,9 @@ function playQuranAudio() {
   const audio = document.getElementById("quranAudio");
   if (!surah || !reader || !audio) return;
   audio.src = `https://cdn.islamic.network/quran/audio-surah/128/${reader}/${surah}.mp3`;
-  audio.play().catch(() => alert("تعذر تشغيل التلاوة. تأكد من اتصال الإنترنت."));
+  audio
+    .play()
+    .catch(() => alert("تعذر تشغيل التلاوة. تأكد من اتصال الإنترنت."));
 }
 
 function getFavorites() {
@@ -483,7 +505,9 @@ function getFavorites() {
 
 function saveFavorite(title, text, type) {
   const favorites = getFavorites();
-  const exists = favorites.some((item) => item.title === title && item.text === text);
+  const exists = favorites.some(
+    (item) => item.title === title && item.text === text,
+  );
   if (exists) {
     alert("هذا العنصر موجود بالفعل في المفضلة");
     return;
@@ -582,7 +606,9 @@ function startNextPrayerCountdown() {
     const countdownElement = document.getElementById("nextPrayerCountdown");
     if (nameElement) nameElement.textContent = "صلاة " + nextPrayer.name;
     if (countdownElement) {
-      countdownElement.textContent = [h, m, s].map((value) => String(value).padStart(2, "0")).join(":");
+      countdownElement.textContent = [h, m, s]
+        .map((value) => String(value).padStart(2, "0"))
+        .join(":");
     }
   }
   if (nextPrayerTimer) clearInterval(nextPrayerTimer);
@@ -592,7 +618,9 @@ function startNextPrayerCountdown() {
 
 let prayerAlertTimer = null;
 let lastPrayerAlert = "";
-const nextPrayerAlertCheckbox = document.getElementById("enableNextPrayerAlert");
+const nextPrayerAlertCheckbox = document.getElementById(
+  "enableNextPrayerAlert",
+);
 const nextPrayerAlertStatus = document.getElementById("nextPrayerAlertStatus");
 
 // Guard the optional controls: they are not present in the supplied index.html.
@@ -610,13 +638,15 @@ if (nextPrayerAlertCheckbox) {
         this.checked = false;
         return;
       }
-      if (nextPrayerAlertStatus) nextPrayerAlertStatus.textContent = "تم تفعيل تنبيهات الصلاة 🔔";
+      if (nextPrayerAlertStatus)
+        nextPrayerAlertStatus.textContent = "تم تفعيل تنبيهات الصلاة 🔔";
       checkNextPrayerAlert();
       if (prayerAlertTimer) clearInterval(prayerAlertTimer);
       prayerAlertTimer = setInterval(checkNextPrayerAlert, 15000);
     } else {
       if (prayerAlertTimer) clearInterval(prayerAlertTimer);
-      if (nextPrayerAlertStatus) nextPrayerAlertStatus.textContent = "التنبيه غير مفعل";
+      if (nextPrayerAlertStatus)
+        nextPrayerAlertStatus.textContent = "التنبيه غير مفعل";
     }
   });
 }
@@ -641,7 +671,11 @@ function checkNextPrayerAlert() {
     prayerDate.setHours(hours, minutes, 0, 0);
     const remaining = prayerDate - now;
     const alertKey = prayer.key + "_" + prayerDate.toDateString();
-    if (remaining > 0 && remaining <= 10 * 60 * 1000 && lastPrayerAlert !== alertKey) {
+    if (
+      remaining > 0 &&
+      remaining <= 10 * 60 * 1000 &&
+      lastPrayerAlert !== alertKey
+    ) {
       new Notification("اقترب موعد الصلاة 🕌", {
         body: "متبقي 10 دقائق أو أقل على صلاة " + prayer.name,
       });
