@@ -1461,3 +1461,351 @@ audio {
   filter: brightness(1.2);
   transform: translateY(-2px);
 }
+
+/* =====================================
+   MUSLIM APP - MOBILE RESPONSIVE UPDATE
+   ===================================== */
+
+/* منع خروج العناصر خارج الشاشة */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  width: 100%;
+  max-width: 700px;
+  padding: 12px;
+  margin: 0 auto;
+}
+
+img,
+video,
+iframe,
+audio {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+  font-family: inherit;
+}
+
+/* تحسين الهيدر */
+.header {
+  width: 100%;
+  min-height: 65px;
+  padding: 12px 18px;
+}
+
+.logo {
+  font-size: clamp(21px, 5vw, 27px);
+}
+
+/* تحسين الواجهة الرئيسية */
+.hero {
+  width: 100%;
+  margin: 12px auto;
+  padding: clamp(22px, 6vw, 35px) 12px;
+  border-radius: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(21px, 6vw, 27px);
+}
+
+.hero p {
+  font-size: clamp(13px, 3.8vw, 16px);
+}
+
+/* قائمة الأقسام */
+.home-menu {
+  width: 100%;
+  margin: 18px auto;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-menu button {
+  min-width: 0;
+  min-height: 75px;
+  padding: 12px 6px;
+  font-size: clamp(12px, 3.5vw, 15px);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+
+/* جميع الأقسام */
+.tasbeeh-panel,
+.quran-panel,
+.azkar-panel,
+.prayer-panel,
+.qibla-panel,
+.calendar-panel,
+.audio-panel,
+.favorites-panel {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(14px, 4vw, 22px);
+  margin: 15px auto;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+
+.tasbeeh-panel h2,
+.quran-panel h2,
+.azkar-panel h2,
+.prayer-panel h2,
+.qibla-panel h2,
+.calendar-panel h2,
+.audio-panel h2 {
+  font-size: clamp(20px, 5.5vw, 26px);
+  line-height: 1.7;
+}
+
+/* الأزرار */
+button {
+  min-height: 42px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tasbeeh-panel button,
+.quran-panel button,
+.azkar-panel button,
+.prayer-panel button,
+.qibla-panel button,
+.calendar-panel button {
+  max-width: 100%;
+  font-size: 14px;
+  padding: 12px 15px;
+}
+
+/* القوائم وحقول الكتابة */
+select,
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px !important;
+  border-radius: 11px;
+}
+
+/* مواقيت الصلاة */
+.prayer-time-item {
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: clamp(14px, 4vw, 18px);
+  padding: 13px 10px;
+}
+
+.prayer-alerts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.prayer-alerts label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.prayer-alerts input {
+  width: auto;
+}
+
+/* البوصلة */
+.qibla-compass {
+  width: min(220px, 65vw);
+  height: min(220px, 65vw);
+  margin: 25px auto;
+}
+
+/* التقويم */
+.calendar-date {
+  padding: 18px 10px;
+}
+
+.calendar-date h3 {
+  font-size: clamp(19px, 5vw, 25px);
+}
+
+/* السبحة */
+.tasbeeh-count {
+  font-size: clamp(45px, 14vw, 65px);
+  margin: 15px 0;
+}
+
+/* مشغلات الصوت */
+audio {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.quran-player,
+.adhan-player {
+  width: 100%;
+  padding: 13px;
+  overflow: hidden;
+}
+
+/* صفحة القرآن */
+#quran-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 12px;
+  overflow-x: hidden;
+}
+
+.quran-header {
+  padding: 20px 10px;
+}
+
+.quran-header h2 {
+  font-size: clamp(21px, 6vw, 27px);
+}
+
+#quran-search {
+  width: 100%;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+.surah-item {
+  width: 100%;
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+
+.surah-item h3 {
+  font-size: 17px;
+}
+
+/* صفحة قراءة السورة */
+#reading-page {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  overflow: hidden;
+}
+
+#reading-title {
+  font-size: clamp(21px, 6vw, 27px);
+  overflow-wrap: anywhere;
+}
+
+#ayah-list {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 7px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+#ayah-list .quran-ayah {
+  max-width: 100%;
+  font-size: clamp(20px, 6vw, 25px);
+  line-height: 2.3;
+  overflow-wrap: anywhere;
+}
+
+#reading-page button {
+  max-width: 100%;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+
+/* إطار المطور */
+.developer-frame {
+  width: calc(100% - 24px);
+  max-width: 500px;
+  margin: 25px auto 15px;
+}
+
+.developer-frame div {
+  overflow-wrap: anywhere;
+}
+
+footer {
+  width: 100%;
+  padding: 18px 10px;
+  font-size: 13px;
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 380px) {
+  main {
+    padding: 9px;
+  }
+
+  .home-menu {
+    gap: 8px;
+  }
+
+  .home-menu button {
+    min-height: 68px;
+    font-size: 12px;
+  }
+
+  .prayer-preview {
+    gap: 3px;
+  }
+
+  .prayer-preview span {
+    padding: 10px 1px;
+    font-size: 10px;
+  }
+
+  .qibla-compass {
+    width: 180px;
+    height: 180px;
+  }
+
+  #ayah-list .quran-ayah {
+    font-size: 20px;
+  }
+}
+
+/* التابلت */
+@media (min-width: 600px) {
+  main {
+    padding: 20px;
+  }
+
+  .home-menu {
+    gap: 15px;
+  }
+
+  .home-menu button {
+    min-height: 85px;
+    font-size: 16px;
+  }
+}
+
+/* تقليل تأثير الضغط على الأزرار */
+@media (hover: none) {
+  .menu-card:hover,
+  button:hover {
+    transform: none;
+  }
+}
