@@ -722,3 +722,185 @@ body.dark .audio-panel select {
   color: #718078;
   font-size: 14px;
 }
+
+.quran-player {
+  background: #f0f7f2;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+  text-align: center;
+}
+
+.quran-player audio {
+  width: 100%;
+  margin: 10px 0;
+}
+
+.active-ayah {
+  background: #d5efdf;
+  border-right: 4px solid #16834a;
+  border-radius: 8px;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+.quran-ayah {
+  padding: 12px;
+  line-height: 2.2;
+  cursor: pointer;
+}
+
+/* RGB Developer Frame */
+.developer-frame {
+  margin: 30px 12px 15px;
+  padding: 3px;
+  border-radius: 14px;
+  background: linear-gradient(
+    90deg,
+    red,
+    orange,
+    yellow,
+    lime,
+    cyan,
+    blue,
+    violet,
+    red
+  );
+  background-size: 300% 300%;
+  animation: rgb-border 4s linear infinite;
+}
+
+.developer-frame div {
+  background: #101820;
+  color: white;
+  text-align: center;
+  padding: 15px 8px;
+  border-radius: 11px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.developer-frame span {
+  color: #00eaff;
+  font-weight: bold;
+}
+
+@keyframes rgb-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+/* ===== GLASSMORPHISM HOME MENU ===== */
+
+.home-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 25px 12px;
+}
+
+.home-menu button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100px;
+  padding: 18px 10px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.13);
+  color: #103e2d;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: glassGlow 4s ease-in-out infinite;
+}
+
+.home-menu button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 140px;
+  height: 140px;
+  top: -80px;
+  right: -65px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 200, 0.35), transparent 70%);
+  transition: transform 0.5s ease;
+}
+
+.home-menu button:nth-child(2n)::before {
+  background: radial-gradient(
+    circle,
+    rgba(100, 140, 255, 0.35),
+    transparent 70%
+  );
+}
+
+.home-menu button:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 30px rgba(0, 220, 170, 0.2),
+    0 0 16px rgba(0, 220, 170, 0.18);
+}
+
+.home-menu button:active {
+  transform: scale(0.96);
+}
+
+.home-menu button:hover::before {
+  transform: scale(1.7);
+}
+
+body.dark .home-menu button {
+  color: #f2fff9;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+@keyframes glassGlow {
+  0%,
+  100% {
+    box-shadow: 0 8px 25px rgba(0, 220, 170, 0.08);
+  }
+  50% {
+    box-shadow: 0 8px 28px rgba(90, 130, 255, 0.2);
+  }
+}
+
+@media (max-width: 360px) {
+  .home-menu {
+    gap: 10px;
+  }
+
+  .home-menu button {
+    font-size: 13px;
+    min-height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-menu button {
+    animation: none;
+    transition: none;
+  }
+}

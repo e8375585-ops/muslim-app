@@ -6,6 +6,24 @@
     <meta name="theme-color" content="#103e2d" />
     <title>المسلم | رفيقك إلى الطمأنينة</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .home-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 12px;
+      }
+      .home-menu button {
+        min-height: 62px;
+        padding: 12px 8px;
+        border-radius: 12px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      @media (max-width: 360px) {
+        .home-menu { grid-template-columns: 1fr; }
+      }
+    </style>
   </head>
   <body>
     <header class="header">
@@ -34,79 +52,21 @@
         <p class="soon">سيتم إضافة المواقيت الفعلية قريباً</p>
       </section>
 
-      <h2 class="section-title">أقسام التطبيق</h2>
-
-      <section class="next-prayer-card" id="nextPrayerCard">
-        <div class="next-prayer-alert">
-          <label>
-            <input type="checkbox" id="enableNextPrayerAlert" />
-            🔔 نبهني قبل الصلاة بـ10 دقائق
-          </label>
-          <p id="nextPrayerAlertStatus">التنبيه غير مفعل</p>
-        </div>
-
-        <h2>🕌 الصلاة القادمة</h2>
-        <h3 id="nextPrayerName">في انتظار مواقيت الصلاة</h3>
-        <div id="nextPrayerCountdown">--:--:--</div>
-        <p>الوقت المتبقي للصلاة القادمة</p>
-      </section>
-      <section class="menu">
-        <div class="menu-card" onclick="openQuran()">
-          <span>📖</span>
-          <h3>القرآن الكريم</h3>
-          <p>اقرأ كتاب الله</p>
-        </div>
-        <div class="menu-card" onclick="openCalendar()">
-          <span>🌙</span>
-          <h3>التقويم الهجري</h3>
-          <p>اعرف التاريخ الهجري والمناسبات الإسلامية</p>
-        </div>
-        <div class="menu-card" onclick="openAudio()">
-          <span>🎧</span>
-          <h3>المكتبة الصوتية</h3>
-          <p>استمع إلى القرآن الكريم بأصوات القراء</p>
-        </div>
-        <div class="menu-card" onclick="openFavorites()">
-          <span>⭐</span>
-          <h3>المفضلة</h3>
-          <p>السور والأذكار المحفوظة</p>
-        </div>
-
-        <div class="menu-card" onclick="openSabha()">
-          <span>📿</span>
-          <h3>السبحة الإلكترونية</h3>
-          <p>اذكر الله دائماً</p>
-        </div>
-
-        <div class="menu-card" onclick="openAzkar()">
-          <span>🤲</span>
-          <h3>الأذكار</h3>
-          <p>أذكارك اليومية</p>
-        </div>
-
-        <div class="menu-card" onclick="openQibla()">
-          <span>🧭</span>
-          <h3>اتجاه القبلة</h3>
-          <p>اعرف اتجاه الكعبة</p>
-        </div>
-
-        <div class="menu-card" onclick="openPrayer()">
-          <span>🕌</span>
-          <h3>مواقيت الصلاة</h3>
-          <p>تابع صلواتك</p>
-        </div>
-
-        <div class="menu-card" onclick="openSection('أذكار الصباح والمساء')">
-          <span>🌙</span>
-          <h3>أذكار الصباح والمساء</h3>
-          <p>حصنك اليومي</p>
-        </div>
-      </section>
+      <!-- Main navigation: restored so every existing section can be opened. -->
+      <nav class="home-menu" aria-label="الأقسام الرئيسية">
+        <button type="button" onclick="openQuranReader()">📖 القرآن الكريم</button>
+        <button type="button" onclick="openAzkar()">🤲 الأذكار اليومية</button>
+        <button type="button" onclick="openSabha()">☪ السبحة الإلكترونية</button>
+        <button type="button" onclick="openPrayer()">🕌 مواقيت الصلاة</button>
+        <button type="button" onclick="openQibla()">🕋 اتجاه القبلة</button>
+        <button type="button" onclick="openCalendar()">🌙 التقويم الهجري</button>
+        <button type="button" onclick="openAudio()">🎧 مكتبة القرآن الصوتية</button>
+        <button type="button" onclick="openFavorites()">⭐ المفضلة</button>
+      </nav>
 
       <section class="tasbeeh-panel" id="tasbeehSection" hidden>
         <h2>☪ السبحة الإلكترونية</h2>
         <p>اذكر الله واطمئن قلبك</p>
-
         <select id="zekrSelect">
           <option value="سبحان الله">سبحان الله</option>
           <option value="الحمد لله">الحمد لله</option>
@@ -114,9 +74,7 @@
           <option value="أستغفر الله">أستغفر الله</option>
           <option value="لا إله إلا الله">لا إله إلا الله</option>
         </select>
-
         <div class="tasbeeh-count" id="tasbeehCount">0</div>
-
         <button onclick="increaseTasbeeh()">تسبيح</button>
         <button onclick="resetTasbeeh()">تصفير العداد</button>
         <button onclick="closeSabha()">رجوع</button>
@@ -125,38 +83,30 @@
       <section class="quran-panel" id="quranSection" hidden>
         <h2>📖 القرآن الكريم</h2>
         <p>اقرأ وتدبر آيات الله</p>
-
         <select id="surahSelect">
           <option value="">اختر السورة</option>
         </select>
-
         <div id="quranLoading"></div>
         <div id="quranContent" class="quran-content"></div>
-
         <button onclick="closeQuran()">رجوع للرئيسية</button>
       </section>
 
       <section class="azkar-panel" id="azkarSection" hidden>
         <h2>🤲 الأذكار اليومية</h2>
         <p>اذكر الله في كل وقت</p>
-
         <select id="azkarCategory">
           <option value="morning">أذكار الصباح</option>
           <option value="evening">أذكار المساء</option>
           <option value="prayer">أذكار بعد الصلاة</option>
           <option value="sleep">أذكار النوم</option>
         </select>
-
         <div id="azkarList"></div>
-
         <button onclick="closeAzkar()">رجوع للرئيسية</button>
       </section>
 
       <section class="prayer-panel" id="prayerSection" hidden>
         <h2>🕌 مواقيت الصلاة</h2>
-
         <p id="prayerLocation">اختر مدينتك</p>
-
         <select id="countrySelect">
           <option value="Egypt" selected>مصر</option>
           <option value="Saudi Arabia">السعودية</option>
@@ -169,111 +119,55 @@
           <option value="United Kingdom">بريطانيا</option>
           <option value="United States">أمريكا</option>
         </select>
-
         <input id="cityInput" type="text" placeholder="اكتب اسم المدينة" />
-
         <button onclick="loadPrayerTimes()">عرض المواقيت</button>
-
         <div id="prayerLoading"></div>
         <div id="prayerTimes"></div>
         <div class="adhan-player">
           <h3>🔊 مشغل الأذان</h3>
-
           <div class="prayer-alerts">
             <h3>🔔 تنبيهات الصلاة</h3>
-
-            <label
-              ><input
-                type="checkbox"
-                class="prayer-alert"
-                value="Fajr"
-                checked
-              />
-              الفجر</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                class="prayer-alert"
-                value="Dhuhr"
-                checked
-              />
-              الظهر</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                class="prayer-alert"
-                value="Asr"
-                checked
-              />
-              العصر</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                class="prayer-alert"
-                value="Maghrib"
-                checked
-              />
-              المغرب</label
-            >
-            <label
-              ><input
-                type="checkbox"
-                class="prayer-alert"
-                value="Isha"
-                checked
-              />
-              العشاء</label
-            >
+            <label><input type="checkbox" class="prayer-alert" value="Fajr" checked /> الفجر</label>
+            <label><input type="checkbox" class="prayer-alert" value="Dhuhr" checked /> الظهر</label>
+            <label><input type="checkbox" class="prayer-alert" value="Asr" checked /> العصر</label>
+            <label><input type="checkbox" class="prayer-alert" value="Maghrib" checked /> المغرب</label>
+            <label><input type="checkbox" class="prayer-alert" value="Isha" checked /> العشاء</label>
           </div>
-
           <audio id="adhanAudio" controls preload="none">
             <source src="adhan.mp3" type="audio/mpeg" />
           </audio>
-
           <p>يمكنك تشغيل الأذان أو إيقافه من مشغل الصوت.</p>
         </div>
-
         <button onclick="closePrayer()">رجوع للرئيسية</button>
       </section>
 
       <section class="qibla-panel" id="qiblaSection" hidden>
         <h2>🕋 اتجاه القبلة</h2>
         <p>اعرف اتجاه الكعبة المشرفة من موقعك</p>
-
         <button onclick="getQiblaDirection()">تحديد اتجاه القبلة</button>
-
         <div id="qiblaLoading"></div>
-
         <div class="qibla-compass">
           <div class="compass-north">N</div>
           <div class="compass-arrow" id="qiblaArrow">🕋</div>
         </div>
-
         <h3 id="qiblaResult">اضغط لتحديد الاتجاه</h3>
-
         <button onclick="closeQibla()">رجوع للرئيسية</button>
       </section>
 
       <section class="calendar-panel" id="calendarSection" hidden>
         <h2>🌙 التقويم الهجري</h2>
-
         <div class="calendar-date">
           <div id="gregorianDate"></div>
           <h3 id="hijriDate">جاري تحميل التاريخ...</h3>
           <p id="hijriMonth"></p>
         </div>
         <div id="islamicEvents"></div>
-
         <button onclick="closeCalendar()">رجوع للرئيسية</button>
       </section>
 
       <section class="audio-panel" id="audioSection" hidden>
         <h2>🎧 مكتبة القرآن الصوتية</h2>
         <p>استمع إلى تلاوات القرآن الكريم</p>
-
         <label>اختر السورة:</label>
         <select id="audioSurah">
           <option value="1">الفاتحة</option>
@@ -287,27 +181,21 @@
           <option value="9">التوبة</option>
           <option value="10">يونس</option>
         </select>
-
         <label>اختر القارئ:</label>
         <select id="audioReader">
           <option value="ar.alafasy">مشاري العفاسي</option>
           <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
           <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
         </select>
-
         <button onclick="playQuranAudio()">▶ تشغيل التلاوة</button>
-
         <audio id="quranAudio" controls></audio>
-
         <button onclick="closeAudio()">رجوع للرئيسية</button>
       </section>
 
       <section class="favorites-panel" id="favoritesSection" hidden>
         <h2>⭐ المفضلة</h2>
         <p>كل ما حفظته في مكان واحد</p>
-
         <div id="favoritesList"></div>
-
         <button onclick="closeFavorites()">رجوع للرئيسية</button>
       </section>
     </main>
@@ -317,10 +205,17 @@
       <p>اللهم اجعل هذا العمل خالصاً لوجهك الكريم</p>
     </footer>
 
-    <script src="script.js"></script>
+    <div class="developer-frame">
+      <div>
+        Designed &amp; Developed by<br />
+        <span>Ahmed HASSAN</span>
+      </div>
+    </div>
 
+    <script src="script.js"></script>
     <script src="quran.js"></script>
     <script src="quran-data.js"></script>
     <script src="quran-page.js"></script>
+    <script src="mutashabihat.js"></script>
   </body>
 </html>
