@@ -3,255 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#103e2d" />
+    <meta name="theme-color" content="#14243a" />
     <title>المسلم | رفيقك إلى الطمأنينة</title>
     <link rel="stylesheet" href="style.css" />
 
-    <style>
-      .home-menu {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin: 20px 12px;
-      }
-
-      .home-menu button {
-        min-height: 62px;
-        padding: 12px 8px;
-        border-radius: 12px;
-        font-weight: bold;
-        cursor: pointer;
-      }
-
-      @media (max-width: 360px) {
-        .home-menu {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .audio-download-status {
-        margin: 12px 0;
-        padding: 10px;
-        border-radius: 10px;
-        text-align: center;
-      }
-
-      .audio-actions {
-        display: grid;
-        gap: 10px;
-        margin: 12px 0;
-      }
-
-      .audio-panel audio {
-        width: 100%;
-        margin: 12px 0;
-      }
-
-      /* ===== FULL SCREEN LOADING SCREEN ===== */
-
-      #app-loader {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        min-height: 100vh;
-        min-height: 100dvh;
-        z-index: 999999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 18px;
-        padding: 25px;
-        box-sizing: border-box;
-        overflow: hidden;
-        background:
-          radial-gradient(circle at 50% 35%, #205b40 0%, transparent 48%),
-          linear-gradient(145deg, #061a12, #0b3022 55%, #06170f);
-        color: #f5e8c4;
-        opacity: 1;
-        visibility: visible;
-        transition:
-          opacity 0.8s ease,
-          visibility 0.8s ease;
-      }
-
-      #app-loader.loader-hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-
-      .loader-symbol {
-        font-size: clamp(75px, 17vw, 115px);
-        color: #e8c66e;
-        text-shadow:
-          0 0 15px rgba(232, 198, 110, 0.5),
-          0 0 40px rgba(232, 198, 110, 0.25);
-        animation: symbolGlow 2s ease-in-out infinite alternate;
-      }
-
-      .loader-title {
-        font-size: clamp(30px, 8vw, 42px);
-        font-weight: 900;
-        color: #f5e8c4;
-        letter-spacing: 2px;
-      }
-
-      .loader-subtitle {
-        font-size: 15px;
-        color: #c4d8c9;
-        margin-top: -8px;
-      }
-
-      .loader-progress {
-        width: min(280px, 75vw);
-        height: 7px;
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 20px;
-        overflow: hidden;
-        margin-top: 15px;
-        border: 1px solid rgba(232, 198, 110, 0.3);
-      }
-
-      .loader-progress-bar {
-        width: 0%;
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(90deg, #b58a39, #f8e5a2, #b58a39);
-        box-shadow: 0 0 15px #e8c66e;
-        animation: loaderProgress 2.2s ease-in-out forwards;
-      }
-
-      .loader-status {
-        font-size: 13px;
-        color: #bdcfc2;
-        animation: statusBlink 1.5s ease-in-out infinite;
-      }
-
-      /* RGB NAME ANIMATION */
-
-      .loader-credit {
-        position: absolute;
-        bottom: max(35px, env(safe-area-inset-bottom));
-        left: 0;
-        width: 100%;
-        text-align: center;
-        font-size: 12px;
-        color: #aebfb2;
-        letter-spacing: 1px;
-      }
-
-      .loader-rgb-name {
-        display: inline-block;
-        margin-top: 9px;
-        font-size: clamp(19px, 5vw, 25px);
-        font-weight: 900;
-        letter-spacing: 2px;
-        background: linear-gradient(
-          90deg,
-          #ff1744,
-          #ff9100,
-          #ffee00,
-          #00e676,
-          #00e5ff,
-          #2979ff,
-          #d500f9,
-          #ff1744
-        );
-        background-size: 400% auto;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        animation: rgbMove 4s linear infinite;
-        filter: drop-shadow(0 0 7px rgba(0, 229, 255, 0.35));
-      }
-
-      @keyframes rgbMove {
-        0% {
-          background-position: 0% center;
-          filter: drop-shadow(0 0 5px rgba(255, 0, 80, 0.5));
-        }
-        50% {
-          filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.6));
-        }
-        100% {
-          background-position: 400% center;
-          filter: drop-shadow(0 0 5px rgba(180, 0, 255, 0.5));
-        }
-      }
-
-      @keyframes loaderProgress {
-        from {
-          width: 0%;
-        }
-        to {
-          width: 100%;
-        }
-      }
-
-      @keyframes symbolGlow {
-        from {
-          transform: scale(0.95);
-          text-shadow: 0 0 12px rgba(232, 198, 110, 0.35);
-        }
-        to {
-          transform: scale(1.05);
-          text-shadow: 0 0 35px rgba(232, 198, 110, 0.7);
-        }
-      }
-
-      @keyframes statusBlink {
-        0%,
-        100% {
-          opacity: 0.6;
-        }
-        50% {
-          opacity: 1;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        #app-loader,
-        .loader-symbol,
-        .loader-progress-bar,
-        .loader-status,
-        .loader-rgb-name {
-          animation: none;
-          transition: none;
-        }
-
-        .loader-progress-bar {
-          width: 100%;
-        }
-      }
-    </style>
   </head>
-
   <body>
-    <!-- LOADING SCREEN -->
-    <div id="app-loader" role="status" aria-label="جاري تجهيز التطبيق">
-      <div class="loader-symbol">☪</div>
-
-      <div class="loader-title">المسلم</div>
-      <div class="loader-subtitle">رفيقك إلى الطمأنينة</div>
-
-      <div class="loader-progress">
-        <div class="loader-progress-bar"></div>
-      </div>
-
-      <div class="loader-status">جاري تجهيز التطبيق...</div>
-
-      <div class="loader-credit">
-        Designed &amp; Developed by
-        <br />
-        <span class="loader-rgb-name">Ahmed HASSAN</span>
-      </div>
-    </div>
-
     <header class="header">
       <div class="logo">☪ المسلم</div>
+      <button id="themeBtn" class="theme-btn" aria-hidden="true" tabindex="-1">🌙</button>
     </header>
 
     <main>
@@ -262,29 +22,34 @@
         <div class="decoration">﷽</div>
       </section>
 
+      <section class="prayer-box">
+        <h2>🕌 مواقيت الصلاة</h2>
+        <p>الإسكندرية - مصر</p>
+        <div class="prayer-preview">
+          <span>الفجر</span>
+          <span>الظهر</span>
+          <span>العصر</span>
+          <span>المغرب</span>
+          <span>العشاء</span>
+        </div>
+        <p class="soon">سيتم إضافة المواقيت الفعلية قريباً</p>
+      </section>
+
+      <!-- Main navigation: restored so every existing section can be opened. -->
       <nav class="home-menu" aria-label="الأقسام الرئيسية">
-        <button type="button" onclick="openQuranReader()">
-          📖 القرآن الكريم
-        </button>
+        <button type="button" onclick="openQuranReader()">📖 القرآن الكريم</button>
         <button type="button" onclick="openAzkar()">🤲 الأذكار اليومية</button>
-        <button type="button" onclick="openSabha()">
-          ☪ السبحة الإلكترونية
-        </button>
+        <button type="button" onclick="openSabha()">☪ السبحة الإلكترونية</button>
         <button type="button" onclick="openPrayer()">🕌 مواقيت الصلاة</button>
         <button type="button" onclick="openQibla()">🕋 اتجاه القبلة</button>
-        <button type="button" onclick="openCalendar()">
-          🌙 التقويم الهجري
-        </button>
-        <button type="button" onclick="openAudio()">
-          🎧 مكتبة القرآن الصوتية
-        </button>
+        <button type="button" onclick="openCalendar()">🌙 التقويم الهجري</button>
+        <button type="button" onclick="openAudio()">🎧 مكتبة القرآن الصوتية</button>
         <button type="button" onclick="openFavorites()">⭐ المفضلة</button>
       </nav>
 
       <section class="tasbeeh-panel" id="tasbeehSection" hidden>
         <h2>☪ السبحة الإلكترونية</h2>
         <p>اذكر الله واطمئن قلبك</p>
-
         <select id="zekrSelect">
           <option value="سبحان الله">سبحان الله</option>
           <option value="الحمد لله">الحمد لله</option>
@@ -292,7 +57,6 @@
           <option value="أستغفر الله">أستغفر الله</option>
           <option value="لا إله إلا الله">لا إله إلا الله</option>
         </select>
-
         <div class="tasbeeh-count" id="tasbeehCount">0</div>
         <button onclick="increaseTasbeeh()">تسبيح</button>
         <button onclick="resetTasbeeh()">تصفير العداد</button>
@@ -313,14 +77,12 @@
       <section class="azkar-panel" id="azkarSection" hidden>
         <h2>🤲 الأذكار اليومية</h2>
         <p>اذكر الله في كل وقت</p>
-
         <select id="azkarCategory">
           <option value="morning">أذكار الصباح</option>
           <option value="evening">أذكار المساء</option>
           <option value="prayer">أذكار بعد الصلاة</option>
           <option value="sleep">أذكار النوم</option>
         </select>
-
         <div id="azkarList"></div>
         <button onclick="closeAzkar()">رجوع للرئيسية</button>
       </section>
@@ -328,7 +90,6 @@
       <section class="prayer-panel" id="prayerSection" hidden>
         <h2>🕌 مواقيت الصلاة</h2>
         <p id="prayerLocation">اختر مدينتك</p>
-
         <select id="countrySelect">
           <option value="Egypt" selected>مصر</option>
           <option value="Saudi Arabia">السعودية</option>
@@ -341,68 +102,25 @@
           <option value="United Kingdom">بريطانيا</option>
           <option value="United States">أمريكا</option>
         </select>
-
         <input id="cityInput" type="text" placeholder="اكتب اسم المدينة" />
         <button onclick="loadPrayerTimes()">عرض المواقيت</button>
-
         <div id="prayerLoading"></div>
         <div id="prayerTimes"></div>
-
         <div class="adhan-player">
           <h3>🔊 مشغل الأذان</h3>
-
           <div class="prayer-alerts">
             <h3>🔔 تنبيهات الصلاة</h3>
-
-            <label>
-              <input
-                type="checkbox"
-                class="prayer-alert"
-                value="Fajr"
-                checked
-              />
-              الفجر
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                class="prayer-alert"
-                value="Dhuhr"
-                checked
-              />
-              الظهر
-            </label>
-            <label>
-              <input type="checkbox" class="prayer-alert" value="Asr" checked />
-              العصر
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                class="prayer-alert"
-                value="Maghrib"
-                checked
-              />
-              المغرب
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                class="prayer-alert"
-                value="Isha"
-                checked
-              />
-              العشاء
-            </label>
+            <label><input type="checkbox" class="prayer-alert" value="Fajr" checked /> الفجر</label>
+            <label><input type="checkbox" class="prayer-alert" value="Dhuhr" checked /> الظهر</label>
+            <label><input type="checkbox" class="prayer-alert" value="Asr" checked /> العصر</label>
+            <label><input type="checkbox" class="prayer-alert" value="Maghrib" checked /> المغرب</label>
+            <label><input type="checkbox" class="prayer-alert" value="Isha" checked /> العشاء</label>
           </div>
-
           <audio id="adhanAudio" controls preload="none">
             <source src="adhan.mp3" type="audio/mpeg" />
           </audio>
-
           <p>يمكنك تشغيل الأذان أو إيقافه من مشغل الصوت.</p>
         </div>
-
         <button onclick="closePrayer()">رجوع للرئيسية</button>
       </section>
 
@@ -411,36 +129,29 @@
         <p>اعرف اتجاه الكعبة المشرفة من موقعك</p>
         <button onclick="getQiblaDirection()">تحديد اتجاه القبلة</button>
         <div id="qiblaLoading"></div>
-
         <div class="qibla-compass">
           <div class="compass-north">N</div>
           <div class="compass-arrow" id="qiblaArrow">🕋</div>
         </div>
-
         <h3 id="qiblaResult">اضغط لتحديد الاتجاه</h3>
         <button onclick="closeQibla()">رجوع للرئيسية</button>
       </section>
 
       <section class="calendar-panel" id="calendarSection" hidden>
         <h2>🌙 التقويم الهجري</h2>
-
         <div class="calendar-date">
           <div id="gregorianDate"></div>
           <h3 id="hijriDate">جاري تحميل التاريخ...</h3>
           <p id="hijriMonth"></p>
         </div>
-
         <div id="islamicEvents"></div>
         <button onclick="closeCalendar()">رجوع للرئيسية</button>
       </section>
 
-      <!-- مكتبة القرآن الصوتية -->
       <section class="audio-panel" id="audioSection" hidden>
         <h2>🎧 مكتبة القرآن الصوتية</h2>
-        <p>استمع إلى القرآن الكريم وحمّل السور للاستماع بدون إنترنت</p>
-
-        <label for="audioSurah">اختر السورة:</label>
-
+        <p>استمع إلى تلاوات القرآن الكريم</p>
+        <label>اختر السورة:</label>
         <select id="audioSurah">
           <option value="1">الفاتحة</option>
           <option value="2">البقرة</option>
@@ -453,27 +164,14 @@
           <option value="9">التوبة</option>
           <option value="10">يونس</option>
         </select>
-
-        <div class="audio-actions">
-          <button type="button" onclick="playQuranAudio()">
-            ▶ تشغيل التلاوة
-          </button>
-
-          <button type="button" onclick="downloadQuranAudio()">
-            ⬇️ تنزيل السورة
-          </button>
-
-          <button type="button" onclick="deleteQuranAudio()">
-            🗑️ حذف التنزيل
-          </button>
-        </div>
-
-        <p id="audioDownloadStatus" class="audio-download-status">
-          اختر سورة ثم اضغط تنزيل لحفظها على جهازك.
-        </p>
-
-        <audio id="quranAudio" controls preload="none"></audio>
-
+        <label>اختر القارئ:</label>
+        <select id="audioReader">
+          <option value="ar.alafasy">مشاري العفاسي</option>
+          <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
+          <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+        </select>
+        <button onclick="playQuranAudio()">▶ تشغيل التلاوة</button>
+        <audio id="quranAudio" controls></audio>
         <button onclick="closeAudio()">رجوع للرئيسية</button>
       </section>
 
@@ -484,6 +182,14 @@
         <button onclick="closeFavorites()">رجوع للرئيسية</button>
       </section>
     </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button type="button" class="bottom-nav-item" onclick="openFavorites()"><span class="nav-icon">⚙</span><small>المزيد</small></button>
+      <button type="button" class="bottom-nav-item" onclick="openQibla()"><span class="nav-icon">◉</span><small>القبلة</small></button>
+      <button type="button" class="bottom-nav-item" onclick="openSabha()"><span class="nav-icon">۞</span><small>السبحة</small></button>
+      <button type="button" class="bottom-nav-item active" onclick="openPrayer()"><span class="nav-icon">♧</span><small>الصلاة</small></button>
+      <button type="button" class="bottom-nav-item" onclick="openAzkar()"><span class="nav-icon">☪</span><small>الأذكار</small></button>
+    </nav>
 
     <footer>
       <p>☪ المسلم © 2026</p>
@@ -502,33 +208,5 @@
     <script src="quran-data.js"></script>
     <script src="quran-page.js"></script>
     <script src="mutashabihat.js"></script>
-    <script src="audio-offline.js"></script>
-
-    <!-- LOADER CONTROL -->
-    <script>
-      (function () {
-        const loader = document.getElementById("app-loader");
-        if (!loader) return;
-
-        let loaderClosed = false;
-
-        function hideLoader() {
-          if (loaderClosed) return;
-          loaderClosed = true;
-
-          loader.classList.add("loader-hidden");
-
-          setTimeout(function () {
-            loader.style.display = "none";
-          }, 900);
-        }
-
-        window.addEventListener("load", function () {
-          setTimeout(hideLoader, 4000);
-        });
-
-        // احتياطي حتى لا تظل شاشة التحميل ظاهرة للأبد
-      })();
-    </script>
   </body>
 </html>

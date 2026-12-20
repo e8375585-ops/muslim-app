@@ -756,42 +756,7 @@ body.dark .audio-panel select {
   margin: 30px 12px 15px;
   padding: 3px;
   border-radius: 14px;
-  background: linear-gradient(
-    90deg,
-    red,
-    orange,
-    yellow,
-    lime,
-    cyan,
-    blue,
-    violet,
-    red
-  );
-}
-
-.developer-frame div {
-  background: #101820;
-  color: white;
-  text-align: center;
-  padding: 15px 8px;
-  border-radius: 11px;
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.developer-frame span {
-  background: linear-gradient(
-    90deg,
-    #ff4444,
-    #ffcc33,
-    #33dd77,
-    #33bbff,
-    #bb66ff
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-weight: bold;
+  background: #c8a75e;
 }
 
 .developer-frame div {
@@ -867,945 +832,248 @@ body.dark .home-menu button {
   }
 }
 
-/* ===== Quran Mushaf Reading Design ===== */
 
-#quran-page {
-  background: #f4f0e5;
-  color: #263b2e;
-}
-
-#reading-page {
-  background: #fffdf5;
-  padding: 15px;
-  border: 2px solid #c8a75e;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(75, 55, 20, 0.1);
-  position: relative;
-}
-
-#reading-page::before {
-  content: "۞";
-  display: block;
-  text-align: center;
-  color: #bd9850;
-  font-size: 27px;
-  margin: 5px 0 12px;
-}
-
-#reading-title {
-  text-align: center;
-  color: #174b3c;
-  font-size: 27px;
-  padding: 12px;
-  margin-bottom: 15px;
-  border-bottom: 1px solid #d7bd82;
-  font-family: Tahoma, serif;
-}
-
-/* مساحة عرض الآيات */
-#ayah-list {
-  background: #fffdf5;
-  border: 1px solid #e3d5b5;
-  border-radius: 14px;
-  padding: 18px 12px;
-  margin-top: 20px;
-  direction: rtl;
-  text-align: justify;
-  line-height: 2.6;
-}
-
-/* الآيات متصلة مثل المصحف */
-#ayah-list .quran-ayah {
-  display: inline;
-  color: #202c24;
-  font-family: "Amiri", "Traditional Arabic", Tahoma, serif;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 2.6;
-  padding: 3px;
-  margin: 0 1px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-/* تمييز الآية أثناء التلاوة */
-#ayah-list .quran-ayah.active-ayah {
-  display: inline;
-  background: #e6f1e6;
-  color: #124b32;
-  border: none;
-  padding: 3px;
-  border-radius: 5px;
-}
-
-/* مشغل القرآن */
-#reading-page .quran-player,
-#reading-page .quran-download {
-  background: #f5f2e9;
-  border: 1px solid #e1d2ad;
-  border-radius: 14px;
-  padding: 15px;
-  margin: 15px 0;
-}
-
-#reading-page .quran-player h3,
-#reading-page .quran-download h3 {
-  color: #174b3c;
-  margin-bottom: 12px;
-}
-
-#reading-page button {
-  cursor: pointer;
-  border-radius: 10px;
-  padding: 11px 15px;
-  margin: 5px;
-}
-
-#surah-download-progress {
-  width: 100%;
-  height: 12px;
-  margin-top: 12px;
-  accent-color: #16834a;
-}
-
-/* الوضع الليلي */
-body.dark #quran-page {
-  background: #101b16;
-  color: #f0e8d3;
-}
-
-body.dark #reading-page {
-  background: #1b2921;
-  border-color: #a98a4d;
-}
-
-body.dark #reading-title {
-  color: #e8cd86;
-  border-color: #655638;
-}
-
-body.dark #ayah-list {
-  background: #202e25;
-  border-color: #655638;
-}
-
-body.dark #ayah-list .quran-ayah {
-  color: #f4ead4;
-}
-
-body.dark #ayah-list .quran-ayah.active-ayah {
-  background: #294b38;
-  color: #fff2cc;
-}
-
-body.dark #reading-page .quran-player,
-body.dark #reading-page .quran-download {
-  background: #26392e;
-  border-color: #655638;
-}
-
-body.dark #reading-page .quran-player h3,
-body.dark #reading-page .quran-download h3 {
-  color: #e8cd86;
-}
-
-/* الموبايل */
-@media (max-width: 480px) {
-  #reading-page {
-    padding: 10px;
-  }
-
-  #ayah-list {
-    padding: 14px 8px;
-    line-height: 2.5;
-  }
-
-  #ayah-list .quran-ayah {
-    font-size: 22px;
-    line-height: 2.5;
-  }
-
-  #reading-title {
-    font-size: 24px;
-  }
-}
-
-#quran-page {
-  background: #f4f0e5;
-  color: #263b2e;
-}
-
-#reading-page {
-  background: #fffdf5;
-  padding: 15px;
-  border: 2px solid #c8a75e;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(75, 55, 20, 0.1);
-  position: relative;
-}
-
-/* إطار القراءة */
-#reading-page::before {
-  content: "۞";
-  display: block;
-  text-align: center;
-  color: #bd9850;
-  font-size: 27px;
-  margin: 5px 0 12px;
-}
-
-#reading-title {
-  text-align: center;
-  color: #174b3c;
-  font-size: 27px;
-  padding: 12px;
-  margin-bottom: 15px;
-  border-bottom: 1px solid #d7bd82;
-  font-family: Tahoma, serif;
-}
-
-/* مساحة الآيات */
-#ayah-list {
-  background: #fffdf5;
-  border: 1px solid #e3d5b5;
-  border-radius: 14px;
-  padding: 15px 10px;
-  margin-top: 20px;
-  position: relative;
-}
-
-/* الآيات */
-#ayah-list .quran-ayah {
-  display: block;
-  color: #202c24;
-  font-family: "Amiri", "Traditional Arabic", Tahoma, serif;
-  font-size: 25px;
-  font-weight: 500;
-  line-height: 2.3;
-  text-align: justify;
-  padding: 13px 12px;
-  margin: 8px 0;
-  border-bottom: 1px solid #eee5d2;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-/* الآية أثناء التلاوة */
-#ayah-list .quran-ayah.active-ayah {
-  background: #e6f1e6;
-  color: #124b32;
-  border-right: 4px solid #b9974e;
-  border-bottom-color: transparent;
-  padding-right: 15px;
-}
-
-/* مشغل القرآن */
-#reading-page .quran-player,
-#reading-page .quran-download {
-  background: #f5f2e9;
-  border: 1px solid #e1d2ad;
-  border-radius: 14px;
-  padding: 15px;
-  margin: 15px 0;
-}
-
-#reading-page .quran-player h3,
-#reading-page .quran-download h3 {
-  color: #174b3c;
-  margin-bottom: 12px;
-}
-
-#reading-page button {
-  cursor: pointer;
-  border-radius: 10px;
-  padding: 11px 15px;
-  margin: 5px;
-}
-
-#surah-download-progress {
-  width: 100%;
-  height: 12px;
-  margin-top: 12px;
-  accent-color: #16834a;
-}
-
-/* الوضع الليلي */
-body.dark #quran-page {
-  background: #101b16;
-  color: #f0e8d3;
-}
-
-body.dark #reading-page {
-  background: #1b2921;
-  border-color: #a98a4d;
-}
-
-body.dark #reading-title {
-  color: #e8cd86;
-  border-color: #655638;
-}
-
-body.dark #ayah-list {
-  background: #202e25;
-  border-color: #655638;
-}
-
-body.dark #ayah-list .quran-ayah {
-  color: #f4ead4;
-  border-color: #3c493e;
-}
-
-body.dark #ayah-list .quran-ayah.active-ayah {
-  background: #294b38;
-  color: #fff2cc;
-  border-right-color: #d4af62;
-}
-
-body.dark #reading-page .quran-player,
-body.dark #reading-page .quran-download {
-  background: #26392e;
-  border-color: #655638;
-}
-
-body.dark #reading-page .quran-player h3,
-body.dark #reading-page .quran-download h3 {
-  color: #e8cd86;
-}
-
-/* شاشات الموبايل */
-@media (max-width: 480px) {
-  #reading-page {
-    padding: 10px;
-  }
-
-  #ayah-list .quran-ayah {
-    font-size: 23px;
-    line-height: 2.2;
-    padding: 12px 8px;
-  }
-
-  #reading-title {
-    font-size: 24px;
-  }
-}
-
-/* ===== MUSLIM APP - DARK MODE ONLY ===== */
-
+/* =====================================================
+   AL-MUSLIM — BLUE NIGHT UI (inspired by the references)
+   Visual layer only: existing section IDs and JS remain.
+   ===================================================== */
 :root {
   color-scheme: dark;
-  --bg-main: #101915;
-  --bg-card: #1b2a22;
-  --bg-inner: #24382c;
-  --text-main: #f0eadb;
-  --text-muted: #bdc9bf;
-  --gold: #d4af62;
-  --green: #164b38;
+  --app-bg: #172638;
+  --surface: #22354a;
+  --surface-2: #1d3045;
+  --blue: #1768c6;
+  --blue-2: #3188e8;
+  --ice: #a9caff;
+  --white: #f5f8ff;
+  --muted: #a8b8cd;
 }
-
+html { background: var(--app-bg); }
 body {
-  background: var(--bg-main) !important;
-  color: var(--text-main) !important;
+  background: radial-gradient(ellipse at 50% -15%, #245b96 0%, #172638 48%, #172638 100%);
+  color: var(--white);
+  font-family: Tahoma, Arial, sans-serif;
+  min-height: 100vh;
+  padding-bottom: 112px;
 }
-
-.header,
-footer {
-  background: #0b3023 !important;
-  color: #e8cd86 !important;
-}
-
-.hero {
-  background: linear-gradient(135deg, #0b3023, #18543b) !important;
-}
-
-.prayer-box,
-.menu-card,
-.home-menu button,
-.quran-panel,
-.azkar-panel,
-.prayer-panel,
-.qibla-panel,
-.calendar-panel,
-.audio-panel,
-#reading-page {
-  background: var(--bg-card) !important;
-  color: var(--text-main) !important;
-  border-color: #806d45 !important;
-}
-
-.section-title,
-.quran-panel h2,
-.azkar-panel h2,
-.prayer-panel h2,
-.qibla-panel h2,
-.calendar-panel h2,
-.audio-panel h2 {
-  color: #e8cd86 !important;
-}
-
-.prayer-preview span,
-.zekr-card,
-.prayer-time-item,
-#islamicEvents,
-.quran-player,
-.surah-item,
-#reading-page .quran-player,
-#reading-page .quran-download {
-  background: var(--bg-inner) !important;
-  color: var(--text-main) !important;
-  border-color: #655638 !important;
-}
-
-.soon,
-.menu-card p,
-.surah-item p {
-  color: var(--text-muted) !important;
-}
-
-.tasbeeh-panel,
-.adhan-player,
-.next-prayer-card,
-.calendar-date {
-  background: linear-gradient(145deg, #092f23, #14533a) !important;
-  color: white !important;
-}
-
-.tasbeeh-panel select,
-.quran-panel select,
-.azkar-panel select,
-.prayer-panel select,
-.prayer-panel input,
-.audio-panel select,
-#quran-search {
-  background: #26382e !important;
-  color: #fff !important;
-  border: 1px solid var(--gold) !important;
-}
-
-button {
-  color: white;
-}
-
-.menu-card:hover,
-.surah-item:active,
-.home-menu button:active {
-  background: #304638 !important;
-}
-
-.qibla-compass {
-  background: radial-gradient(circle, #24523b, #102c20) !important;
-}
-
-.compass-north {
-  color: #fff !important;
-}
-
-#quran-page {
-  background: var(--bg-main) !important;
-  color: var(--text-main) !important;
-}
-
-#reading-page {
-  background: #1b2a22 !important;
-  border-color: var(--gold) !important;
-}
-
-#reading-title {
-  color: #e8cd86 !important;
-  border-color: #655638 !important;
-}
-
-#ayah-list {
-  background: #202e25 !important;
-  border-color: #655638 !important;
-}
-
-#ayah-list .quran-ayah {
-  color: #f4ead4 !important;
-  border-color: #3c493e !important;
-}
-
-#ayah-list .quran-ayah.active-ayah {
-  background: #294b38 !important;
-  color: #fff2cc !important;
-}
-
-#reading-page .quran-player h3,
-#reading-page .quran-download h3 {
-  color: #e8cd86 !important;
-}
-
-.active-ayah {
-  background: #294b38 !important;
-  color: #fff2cc !important;
-}
-
-.developer-frame div {
-  background: #101820 !important;
-  color: white !important;
-}
-
-input,
-select,
-textarea {
-  color-scheme: dark;
-}
-
-::placeholder {
-  color: #aebbb1;
-  opacity: 1;
-}
-
-audio {
-  color-scheme: dark;
-}
-
-/* إخفاء زر تغيير الوضع نهائياً */
-#themeBtn {
-  display: none !important;
-}
-
-/* ===== Quran Download Button Design ===== */
-
-#download-surah {
-  width: 100%;
-  padding: 16px 20px;
-  margin: 12px 0;
-  background: linear-gradient(135deg, #145438, #08734b);
-  color: #fff4d6;
-  border: 1px solid #d4af62;
-  border-radius: 16px;
-  font-size: 18px;
-  font-weight: bold;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-  transition: 0.25s ease;
-}
-
-#download-surah:hover {
-  background: linear-gradient(135deg, #1b7049, #0b8a59);
-  transform: translateY(-2px);
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.3);
-}
-
-#download-surah:active {
-  transform: scale(0.97);
-}
-
-#download-surah:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* ===== Islamic Audio Player Design ===== */
-
-.quran-player audio,
-.quran-download audio,
-.adhan-player audio,
-.audio-panel audio {
-  width: 100%;
-  height: 52px;
-  display: block;
-  margin: 15px 0;
-  border: 1px solid #c8a75e;
-  border-radius: 14px;
-  background: #263b30;
-  accent-color: #d4af62;
-  color-scheme: dark;
-}
-
-/* شكل صندوق مشغل القرآن */
-.quran-player,
-#reading-page .quran-player {
-  background: linear-gradient(145deg, #172d22, #203c2c) !important;
-  border: 1px solid #806d45 !important;
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* عنوان المشغل */
-.quran-player h3,
-#reading-page .quran-player h3 {
-  color: #e8cd86 !important;
-  margin-bottom: 15px;
-}
-
-/* أزرار التشغيل والإيقاف */
-#play-quran,
-#stop-quran,
-#play-downloaded-surah {
-  border: 1px solid #c8a75e;
-  border-radius: 12px;
-  padding: 12px 18px;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-#play-quran,
-#play-downloaded-surah {
-  background: #17613e;
-  color: white;
-}
-
-#stop-quran {
-  background: #51302b;
-  color: #fff;
-}
-
-#play-quran:hover,
-#stop-quran:hover,
-#play-downloaded-surah:hover {
-  filter: brightness(1.2);
-  transform: translateY(-2px);
-}
-
-/* =====================================
-   MUSLIM APP - MOBILE RESPONSIVE UPDATE
-   ===================================== */
-
-/* منع خروج العناصر خارج الشاشة */
-html {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-
-body {
-  width: 100%;
-  min-width: 320px;
-  max-width: 100%;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-}
-
-main {
-  width: 100%;
-  max-width: 700px;
-  padding: 12px;
-  margin: 0 auto;
-}
-
-img,
-video,
-iframe,
-audio {
-  max-width: 100%;
-}
-
-input,
-select,
-textarea,
-button {
-  max-width: 100%;
-  font-family: inherit;
-}
-
-/* تحسين الهيدر */
 .header {
-  width: 100%;
-  min-height: 65px;
-  padding: 12px 18px;
+  position: relative;
+  min-height: 128px;
+  padding: 32px 24px 24px;
+  background: linear-gradient(115deg, #174b87 0%, #1769b9 58%, #123d70 100%);
+  color: #fff;
+  border: 0;
+  border-radius: 0 0 34px 34px;
+  box-shadow: inset 0 -3px 0 rgba(143,194,255,.42);
+  overflow: hidden;
 }
-
-.logo {
-  font-size: clamp(21px, 5vw, 27px);
+.header::after {
+  content: "☾  ۞  🕌";
+  position: absolute;
+  left: 18px;
+  bottom: 7px;
+  font-size: 37px;
+  opacity: .13;
+  pointer-events: none;
 }
-
-/* تحسين الواجهة الرئيسية */
+.logo { font-size: 30px; color: #fff; letter-spacing: .2px; }
+.theme-btn { display: none !important; }
+main { max-width: 760px; padding: 12px 16px 30px; }
 .hero {
-  width: 100%;
-  margin: 12px auto;
-  padding: clamp(22px, 6vw, 35px) 12px;
-  border-radius: 20px;
+  position: relative;
+  margin: 12px 0 18px;
+  padding: 24px 18px;
+  border-radius: 26px;
+  border: 1px solid rgba(177,211,255,.28);
+  background: linear-gradient(120deg, rgba(67,137,207,.42), rgba(23,71,124,.7));
+  color: #f5f8ff;
+  text-align: right;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  line-height: 1.9;
+  overflow: hidden;
 }
-
-.hero h1 {
-  font-size: clamp(21px, 6vw, 27px);
+.hero h1 { color: #fff; font-size: clamp(23px, 5vw, 30px); }
+.hero p { color: #d4e5fb; }
+.decoration { color: #b8d6ff; opacity: .8; }
+.prayer-box {
+  margin: 16px 0 22px;
+  padding: 20px 16px;
+  text-align: right;
+  border-radius: 27px;
+  color: #fff;
+  background: linear-gradient(125deg, #276db3, #174d88 72%, #163e70);
+  border: 1px solid rgba(184,213,255,.28);
+  box-shadow: 0 10px 28px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.15);
 }
-
-.hero p {
-  font-size: clamp(13px, 3.8vw, 16px);
+.prayer-box h2 { color: #fff; margin-bottom: 5px; }
+.prayer-box > p { color: #d5e6ff; }
+.prayer-preview { gap: 7px; margin: 16px 0 8px; }
+.prayer-preview span {
+  background: rgba(12,53,100,.48);
+  color: #eaf3ff;
+  padding: 13px 3px;
+  border: 1px solid rgba(180,210,255,.1);
+  border-radius: 15px;
 }
-
-/* قائمة الأقسام */
+.soon { color: #c7dbf5; }
 .home-menu {
-  width: 100%;
-  margin: 18px auto;
-  padding: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 13px;
+  margin: 18px 0 24px;
 }
-
 .home-menu button {
-  min-width: 0;
-  min-height: 75px;
-  padding: 12px 6px;
-  font-size: clamp(12px, 3.5vw, 15px);
+  min-height: 116px;
+  padding: 18px 12px;
+  border-radius: 25px;
+  border: 1px solid rgba(166,195,232,.08);
+  background: linear-gradient(145deg, #263b51, #1d3045);
+  color: #f0f5ff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 7px 18px rgba(0,0,0,.12);
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.7;
-  overflow-wrap: anywhere;
-  touch-action: manipulation;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
 }
-
-/* جميع الأقسام */
-.tasbeeh-panel,
-.quran-panel,
-.azkar-panel,
-.prayer-panel,
-.qibla-panel,
-.calendar-panel,
-.audio-panel,
-.favorites-panel {
-  width: 100%;
-  max-width: 100%;
-  padding: clamp(14px, 4vw, 22px);
-  margin: 15px auto;
-  border-radius: 18px;
-  overflow-wrap: anywhere;
+.home-menu button::first-letter { color: #a9ccff; }
+.home-menu button:active {
+  transform: scale(.975);
+  background: linear-gradient(145deg, #1c70c9, #15539a);
+  box-shadow: 0 0 20px rgba(45,135,235,.28);
 }
-
-.tasbeeh-panel h2,
-.quran-panel h2,
-.azkar-panel h2,
-.prayer-panel h2,
-.qibla-panel h2,
-.calendar-panel h2,
-.audio-panel h2 {
-  font-size: clamp(20px, 5.5vw, 26px);
-  line-height: 1.7;
+/* All feature panels share the same rounded navy card language. */
+.tasbeeh-panel, .quran-panel, .azkar-panel, .prayer-panel,
+.qibla-panel, .calendar-panel, .audio-panel, .favorites-panel {
+  background: linear-gradient(145deg, #263b51, #1c2e43) !important;
+  color: var(--white) !important;
+  border: 1px solid rgba(166,195,232,.1);
+  border-radius: 26px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
 }
-
-/* الأزرار */
-button {
-  min-height: 42px;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
+.tasbeeh-panel h2, .quran-panel h2, .azkar-panel h2,
+.prayer-panel h2, .qibla-panel h2, .calendar-panel h2,
+.audio-panel h2, .favorites-panel h2 { color: #d6e7ff !important; }
+button, select, input { font-family: inherit; }
+.tasbeeh-panel button, .quran-panel button, .azkar-panel button,
+.prayer-panel button, .qibla-panel button, .calendar-panel button,
+.audio-panel button, .favorites-panel button {
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2c83dc, #1459a5);
+  color: white;
+  padding: 12px 18px;
+  box-shadow: 0 5px 14px rgba(20,93,170,.2);
 }
-
-.tasbeeh-panel button,
-.quran-panel button,
-.azkar-panel button,
-.prayer-panel button,
-.qibla-panel button,
-.calendar-panel button {
-  max-width: 100%;
-  font-size: 14px;
-  padding: 12px 15px;
+select, input[type="text"], #quran-search {
+  background: #192b40 !important;
+  color: #f3f7ff !important;
+  border: 1px solid #3b5878 !important;
+  border-radius: 14px !important;
 }
-
-/* القوائم وحقول الكتابة */
-select,
-input,
-textarea {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  font-size: 16px !important;
-  border-radius: 11px;
+select option { background: #192b40; color: white; }
+.zekr-card, .prayer-time-item, .surah-item, .quran-player,
+.next-prayer-card, .calendar-date, .favorite-card {
+  background: #1b2e43 !important;
+  color: #f3f7ff !important;
+  border: 1px solid rgba(168,199,237,.1) !important;
+  border-radius: 18px !important;
 }
-
-/* مواقيت الصلاة */
-.prayer-time-item {
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: clamp(14px, 4vw, 18px);
-  padding: 13px 10px;
+.zekr-text, .quran-ayah { color: #f4f7ff; }
+#quran-page {
+  background: var(--app-bg) !important;
+  color: var(--white) !important;
+  padding: 16px;
+  padding-bottom: 110px;
 }
-
-.prayer-alerts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+.quran-header {
+  background: linear-gradient(120deg,#1d6ab5,#143e70) !important;
+  border-radius: 25px;
 }
-
-.prayer-alerts label {
+.quran-header p, .surah-item p { color: #b9cbe2 !important; }
+.surah-item { padding: 17px; }
+.active-ayah {
+  background: #214d79 !important;
+  border-right: 4px solid #83baff !important;
+  color: white !important;
+}
+.qibla-compass {
+  background: radial-gradient(circle, #1a2c42 0 48%, #263c55 49% 70%, #1a2c42 71%);
+  border: 3px solid #7189a8;
+  color: #d7e8ff;
+}
+.bottom-nav {
+  position: fixed;
+  z-index: 1000;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   align-items: center;
-  gap: 5px;
+  justify-content: space-around;
+  gap: 3px;
+  min-height: 82px;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  background: rgba(31,49,69,.97);
+  border: 1px solid rgba(169,198,232,.08);
+  border-bottom: 0;
+  border-radius: 27px 27px 0 0;
+  box-shadow: 0 -8px 28px rgba(0,0,0,.2);
+  backdrop-filter: blur(16px);
 }
-
-.prayer-alerts input {
-  width: auto;
+.bottom-nav-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 57px;
+  padding: 5px 4px;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: #aabbd0;
+  cursor: pointer;
 }
-
-/* البوصلة */
-.qibla-compass {
-  width: min(220px, 65vw);
-  height: min(220px, 65vw);
-  margin: 25px auto;
+.bottom-nav-item .nav-icon { font-size: 25px; line-height: 1.1; }
+.bottom-nav-item small { font-size: 11px; }
+.bottom-nav-item.active {
+  flex: 1.35;
+  color: white;
+  background: linear-gradient(135deg,#2b83dc,#1458a4);
+  box-shadow: 0 0 20px rgba(38,123,212,.35);
 }
-
-/* التقويم */
-.calendar-date {
-  padding: 18px 10px;
-}
-
-.calendar-date h3 {
-  font-size: clamp(19px, 5vw, 25px);
-}
-
-/* السبحة */
-.tasbeeh-count {
-  font-size: clamp(45px, 14vw, 65px);
-  margin: 15px 0;
-}
-
-/* مشغلات الصوت */
-audio {
-  width: 100% !important;
-  max-width: 100%;
-}
-
-.quran-player,
-.adhan-player {
-  width: 100%;
-  padding: 13px;
-  overflow: hidden;
-}
-
-/* صفحة القرآن */
-#quran-page {
-  width: 100%;
-  max-width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 12px;
-  overflow-x: hidden;
-}
-
-.quran-header {
-  padding: 20px 10px;
-}
-
-.quran-header h2 {
-  font-size: clamp(21px, 6vw, 27px);
-}
-
-#quran-search {
-  width: 100%;
-  max-width: 100%;
-  font-size: 16px;
-}
-
-.surah-item {
-  width: 100%;
-  padding: 13px;
-  overflow-wrap: anywhere;
-}
-
-.surah-item h3 {
-  font-size: 17px;
-}
-
-/* صفحة قراءة السورة */
-#reading-page {
-  width: 100%;
-  max-width: 100%;
-  padding: 10px;
-  overflow: hidden;
-}
-
-#reading-title {
-  font-size: clamp(21px, 6vw, 27px);
-  overflow-wrap: anywhere;
-}
-
-#ayah-list {
-  width: 100%;
-  max-width: 100%;
-  padding: 12px 7px;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-#ayah-list .quran-ayah {
-  max-width: 100%;
-  font-size: clamp(20px, 6vw, 25px);
-  line-height: 2.3;
-  overflow-wrap: anywhere;
-}
-
-#reading-page button {
-  max-width: 100%;
-  font-size: 13px;
-  padding: 10px 12px;
-}
-
-/* إطار المطور */
-.developer-frame {
-  width: calc(100% - 24px);
-  max-width: 500px;
-  margin: 25px auto 15px;
-}
-
-.developer-frame div {
-  overflow-wrap: anywhere;
-}
-
 footer {
-  width: 100%;
-  padding: 18px 10px;
-  font-size: 13px;
+  background: #1c3046;
+  color: #c7d9f0;
+  border-radius: 25px 25px 0 0;
+  margin-top: 25px;
 }
-
-/* الشاشات الصغيرة */
+.developer-frame { background: linear-gradient(90deg,#168bff,#8b5cff,#16d6c5,#168bff); background-size: 300% 100%; animation: rgbBorder 5s linear infinite; }
+.developer-frame div { background: #142438; }
+.developer-frame span {
+  background: linear-gradient(90deg,#ff4b7d,#ffc04b,#4be6a5,#4bbcff,#b36bff,#ff4b7d);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rgbText 4s linear infinite;
+  text-shadow: none;
+}
+@keyframes rgbBorder { to { background-position: 300% 0; } }
+@keyframes rgbText { to { background-position: 300% 0; } }
+[hidden] { display: none !important; }
 @media (max-width: 380px) {
-  main {
-    padding: 9px;
-  }
-
-  .home-menu {
-    gap: 8px;
-  }
-
-  .home-menu button {
-    min-height: 68px;
-    font-size: 12px;
-  }
-
-  .prayer-preview {
-    gap: 3px;
-  }
-
-  .prayer-preview span {
-    padding: 10px 1px;
-    font-size: 10px;
-  }
-
-  .qibla-compass {
-    width: 180px;
-    height: 180px;
-  }
-
-  #ayah-list .quran-ayah {
-    font-size: 20px;
-  }
+  main { padding-left: 12px; padding-right: 12px; }
+  .home-menu { gap: 10px; }
+  .home-menu button { min-height: 102px; padding: 13px 7px; font-size: 13px; }
+  .header { padding-right: 18px; padding-left: 18px; }
+  .bottom-nav { min-height: 76px; }
 }
-
-/* التابلت */
-@media (min-width: 600px) {
-  main {
-    padding: 20px;
-  }
-
-  .home-menu {
-    gap: 15px;
-  }
-
-  .home-menu button {
-    min-height: 85px;
-    font-size: 16px;
-  }
+@media (min-width: 700px) {
+  .bottom-nav { left: 50%; right: auto; width: min(700px, 100%); transform: translateX(-50%); }
 }
-
-/* تقليل تأثير الضغط على الأزرار */
-@media (hover: none) {
-  .menu-card:hover,
-  button:hover {
-    transform: none;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .developer-frame, .developer-frame span { animation: none !important; }
 }
